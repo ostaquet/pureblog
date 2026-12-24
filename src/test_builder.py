@@ -1,5 +1,6 @@
 """Unit tests for the static blog builder."""
 
+from dataclasses import replace
 from datetime import datetime
 import json
 from pathlib import Path
@@ -9,7 +10,7 @@ import pytest
 from _pytest.capture import CaptureResult
 
 import builder
-from config import BlogConfig
+from config import BlogConfig, OrganizationConfig
 
 
 SAMPLE_POST: str = """\
@@ -354,6 +355,38 @@ def test_blog_posting_schema_escapes_script_end_tag(tmp_path: Path) -> None:
     assert script.lower().count("</script>") == 1
     payload: str = script.removeprefix('<script type="application/ld+json">')
     assert json.loads(payload.removesuffix("</script>"))["headline"] == post["title"]
+
+
+def test_build_emits_organization_schema_on_homepages(tmp_path: Path) -> None:
+    organization: OrganizationConfig = OrganizationConfig(
+        name='Éditions "Test" </script>',
+        logo=f"{SITE_URL}/logo.svg",
+        same_as=["https://profiles.example/test", "https://social.example/test"],
+    )
+    cfg: BlogConfig = replace(
+        _make_config(tmp_path, {"001-hello.en.md": SAMPLE_POST}), organization=organization
+    )
+    blog: builder.BlogBuilder = builder.BlogBuilder(cfg)
+    blog.build_site()
+
+    opening_tag: str = '<script type="application/ld+json">'
+    for homepage in ["index.html", *(f"{lang}/index.html" for lang in cfg.languages)]:
+        page: str = (cfg.build_dir / homepage).read_text(encoding="utf-8")
+        assert page.count(opening_tag) == 1
+        payload: str = page.split(opening_tag, 1)[1].split("</script>", 1)[0]
+        assert json.loads(payload) == {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": organization.name,
+            "url": SITE_URL,
+            "logo": organization.logo,
+            "sameAs": organization.same_as,
+        }
+
+    article: str = (cfg.build_dir / "en/hello/index.html").read_text(encoding="utf-8")
+    assert article.count(opening_tag) == 1
+    assert '"@type": "BlogPosting"' in article
+    assert opening_tag not in (cfg.build_dir / "404.html").read_text(encoding="utf-8")
 
 
 def test_build_warns_about_post_content_without_blocking(

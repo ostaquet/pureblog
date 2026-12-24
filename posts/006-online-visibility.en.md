@@ -57,6 +57,20 @@ Pureblog automatically adds [Schema.org `BlogPosting`](https://schema.org/BlogPo
 
 The headline and publication date come from the post's `title` and `date` in the front matter. The author comes from `general.author` in `config/config.yml`. When you update a post, add or update `date_modified` in its front matter (for example, `date_modified: 2026-05-15`). Use the `YYYY-MM-DD` format. If you omit it, Pureblog uses the publication date for both dates in the structured data.
 
+To identify the organization behind your blog, add an `seo.organization` block to `config/config.yml`. Pureblog adds a [Schema.org `Organization`](https://schema.org/Organization) item to the root page and each language homepage. The item's `url` comes from `general.site_url`.
+
+```yaml
+seo:
+  robots_file: "seo/robots.txt"
+  organization:
+    name: "Example Organization"
+    logo: "https://www.example.com/assets/logo.svg"
+    same_as:
+      - "https://www.linkedin.com/company/example-organization/"
+```
+
+Use an absolute HTTP(S) URL for the logo and at least one official profile URL in `same_as`. Pureblog publishes these links as `sameAs` on the organization itself. List only profiles your organization controls or that officially represent it. If your blog does not represent an organization, omit the block.
+
 # Writing checks during the build
 
 When you run `make build`, Pureblog checks each post and prints any problems to the console. Each warning names the Markdown file and suggests a fix. Warnings do not stop the build.

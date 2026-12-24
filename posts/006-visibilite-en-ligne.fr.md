@@ -57,6 +57,20 @@ Pureblog ajoute automatiquement à chaque page d’article des données structur
 
 Le titre et la date de publication viennent des champs `title` et `date` de l’en-tête de l’article. L’auteur est défini dans `config/config.yml` par `general.author`. Lorsque vous mettez à jour un article, ajoutez ou modifiez le champ `date_modified` dans son en-tête (par exemple, `date_modified: 2026-05-15`). Utilisez le format `YYYY-MM-DD`. Si ce champ est absent, Pureblog utilise la date de publication pour les deux dates dans les données structurées.
 
+Pour identifier l’organisation qui publie votre blog, ajoutez un bloc `seo.organization` à `config/config.yml`. Pureblog ajoute un élément [Schema.org de type `Organization`](https://schema.org/Organization) à la page racine et à la page d’accueil de chaque langue. Son champ `url` reprend `general.site_url`.
+
+```yaml
+seo:
+  robots_file: "seo/robots.txt"
+  organization:
+    name: "Organisation Exemple"
+    logo: "https://www.example.com/assets/logo.svg"
+    same_as:
+      - "https://www.linkedin.com/company/example-organization/"
+```
+
+Utilisez une URL HTTP(S) absolue pour le logo et indiquez au moins une URL de profil officiel dans `same_as`. Pureblog publie ces liens dans le champ `sameAs` de l’organisation. Ne listez que les profils que votre organisation contrôle ou qui la représentent officiellement. Si votre blog ne représente pas une organisation, omettez ce bloc.
+
 # Vérifications de rédaction lors de la génération
 
 Lorsque vous lancez `make build`, Pureblog vérifie chaque article et signale les problèmes dans la console. Chaque avertissement indique le fichier Markdown et propose une correction. Les avertissements ne bloquent pas la génération du site.

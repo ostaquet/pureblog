@@ -9,6 +9,7 @@ import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from urllib.parse import SplitResult, urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import yaml
@@ -16,6 +17,13 @@ import yaml
 
 class ConfigError(Exception):
     """Raised when the configuration file is missing or invalid."""
+
+
+@dataclass(frozen=True)
+class OrganizationConfig:
+    name: str
+    logo: str
+    same_as: list[str]
 
 
 @dataclass(frozen=True)
@@ -38,6 +46,7 @@ class BlogConfig:
     template_file: Path
     style_file: Path
     favicon_emoji: str
+    organization: OrganizationConfig | None = None
 
 
 def _require_section(data: dict[str, Any], section: str) -> dict[str, Any]:
@@ -137,6 +146,37 @@ def _parse_timezone(name: str) -> ZoneInfo:
         ) from exc
 
 
+def _require_http_url(value: Any, field: str) -> str:
+    if isinstance(value, str) and not any(char.isspace() for char in value):
+        try:
+            parts: SplitResult = urlsplit(value)
+            if parts.scheme in ("http", "https") and parts.hostname:
+                return value
+        except ValueError as exc:
+            raise ConfigError(f"'{field}' must be an absolute HTTP(S) URL.") from exc
+    raise ConfigError(f"'{field}' must be an absolute HTTP(S) URL.")
+
+
+def _load_organization(seo: dict[str, Any], site_url: str) -> OrganizationConfig | None:
+    if "organization" not in seo:
+        return None
+    organization: dict[str, Any] = _require_section(seo, "organization")
+    field: str = "seo.organization"
+    _require_http_url(site_url, "general.site_url")
+    name: str = _require_str(organization, field, "name").strip()
+    if not name:
+        raise ConfigError(f"Field '{field}.name' must be a non-empty string.")
+    logo: str = _require_http_url(_require_field(organization, field, "logo"), f"{field}.logo")
+    profiles: Any = _require_field(organization, field, "same_as")
+    if not isinstance(profiles, list) or not profiles:
+        raise ConfigError(f"Field '{field}.same_as' must be a non-empty list of official URLs.")
+    same_as: list[str] = [
+        _require_http_url(profile, f"{field}.same_as[{index}]")
+        for index, profile in enumerate(profiles)
+    ]
+    return OrganizationConfig(name=name, logo=logo, same_as=same_as)
+
+
 def load_config(config_path: Path) -> BlogConfig:
     """Read and validate a configuration file. Raises ConfigError on failure."""
     if not config_path.is_file():
@@ -233,4 +273,5 @@ def load_config(config_path: Path) -> BlogConfig:
         default_publish_hour=default_publish_hour,
         template_file=template_file,
         style_file=style_file,
+        organization=_load_organization(seo, site_url),
     )

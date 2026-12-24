@@ -1,7 +1,7 @@
 # =============================================================================
 # Blog engine configuration
 # =============================================================================
-# This file controls all blog-wide settings. Every field below is mandatory.
+# This file controls all blog-wide settings. Fields are mandatory unless noted.
 # When the engine starts it validates this file and reports a clear error if
 # anything is missing. To use a different file, run:
 #
@@ -40,8 +40,16 @@ general:
 # robots_file : Filename of the robots.txt. The file is used as template. The
 #               sitemap directive will be automatically added during the
 #               building of the website.
+# organization : Optional Schema.org identity for the homepage. Its URL is
+#                general.site_url. Use an absolute logo URL and a non-empty
+#                list (same_as) of official profile URLs.
 seo:
   robots_file: "seo/robots.txt"
+  organization:
+    name: "Pureblog"
+    logo: "https://www.pureblog.dev/favicon.svg"
+    same_as:
+      - "https://github.com/ostaquet/pureblog"
 
 # -----------------------------------------------------------------------------
 # Languages

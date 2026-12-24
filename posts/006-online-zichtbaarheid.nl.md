@@ -57,6 +57,20 @@ Pureblog voegt automatisch [Schema.org-gegevens van het type `BlogPosting`](http
 
 De titel en publicatiedatum komen uit `title` en `date` in de front matter van het bericht. De auteur wordt ingesteld via `general.author` in `config/config.yml`. Als je een bericht bijwerkt, voeg je `date_modified` toe aan de front matter of pas je de bestaande waarde aan (bijvoorbeeld `date_modified: 2026-05-15`). Gebruik het formaat `YYYY-MM-DD`. Laat je dit veld weg, dan gebruikt Pureblog de publicatiedatum voor beide datums in de gestructureerde gegevens.
 
+Wil je aangeven welke organisatie je blog publiceert? Voeg dan een blok `seo.organization` toe aan `config/config.yml`. Pureblog voegt een [Schema.org-item van het type `Organization`](https://schema.org/Organization) toe aan de rootpagina en de startpagina van elke taal. Het veld `url` komt uit `general.site_url`.
+
+```yaml
+seo:
+  robots_file: "seo/robots.txt"
+  organization:
+    name: "Voorbeeldorganisatie"
+    logo: "https://www.example.com/assets/logo.svg"
+    same_as:
+      - "https://www.linkedin.com/company/example-organization/"
+```
+
+Gebruik een absolute HTTP(S)-URL voor het logo en zet minstens één officiële profiel-URL in `same_as`. Pureblog publiceert deze links als `sameAs` bij de organisatie zelf. Vermeld alleen profielen die je organisatie beheert of die haar officieel vertegenwoordigen. Laat het blok weg als je blog geen organisatie vertegenwoordigt.
+
 # Schrijfcontroles tijdens de build
 
 Met `make build` controleert Pureblog elk bericht en meldt het eventuele problemen in de console. Elke waarschuwing noemt het Markdown-bestand en stelt een oplossing voor. Waarschuwingen stoppen de build niet.

@@ -12,7 +12,7 @@ from typing import Any, Callable, TypedDict
 from typing_extensions import NotRequired
 import yaml
 
-from config import BlogConfig
+from config import BlogConfig, OrganizationConfig
 from markdown_parser import render_markdown
 from post_linter import warn_post_content
 
@@ -27,6 +27,12 @@ class Post(TypedDict):
     slug: str
     lang: str
     html: str
+
+
+def render_json_ld(schema: dict[str, object]) -> str:
+    """Serialize structured data without letting a value close the script element."""
+    payload: str = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{payload}</script>'
 
 
 class BlogBuilder:
@@ -147,17 +153,28 @@ class BlogBuilder:
 
     def render_post_schema(self, post: Post) -> str:
         """Serialize BlogPosting data for embedding in the article HTML."""
-        schema: dict[str, str | dict[str, str]] = {
+        return render_json_ld({
             "@context": "https://schema.org",
             "@type": "BlogPosting",
             "headline": post["title"],
             "author": {"@type": "Person", "name": self.cfg.author},
             "datePublished": post["date"],
             "dateModified": post.get("date_modified", post["date"]),
-        }
-        # The HTML parser must not interpret a literal closing script tag in a value.
-        payload: str = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
-        return f'<script type="application/ld+json">{payload}</script>'
+        })
+
+    def render_organization_schema(self) -> str:
+        """Render the site's organization identity when configured."""
+        organization: OrganizationConfig | None = self.cfg.organization
+        if organization is None:
+            return ""
+        return render_json_ld({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": organization.name,
+            "url": self.cfg.site_url,
+            "logo": organization.logo,
+            "sameAs": organization.same_as,
+        })
 
     def build_post_pages(
         self,
@@ -255,7 +272,7 @@ class BlogBuilder:
             lang=lang,
             lang_switcher=switcher,
             description=html.escape(meta_description, quote=True),
-            content=index_content,
+            content=index_content + self.render_organization_schema(),
             root="..",
             **self.template_globals(),
         )
@@ -439,6 +456,7 @@ class BlogBuilder:
             f'<link rel="icon" type="image/svg+xml" href="{favicon_url}">\n'
             f'<link rel="alternate" type="application/rss+xml"'
             f' title="{title_escaped}" href="{feed_url}">\n'
+            f"{self.render_organization_schema()}"
             "</head>\n<body></body>\n</html>"
         )
         (self.cfg.build_dir / "index.html").write_text(redirect_html, encoding="utf-8")

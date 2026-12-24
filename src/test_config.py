@@ -43,6 +43,15 @@ theme:
   favicon_emoji: "🌟"
 """
 
+ORGANIZATION: str = """\
+  organization:
+    name: "Test Organization"
+    logo: "https://test.example/logo.svg"
+    same_as:
+      - "https://profiles.example/test"
+      - "https://social.example/test"
+"""
+
 
 def _write(tmp_path: Path, content: str) -> Path:
     cfg_path: Path = tmp_path / "config.yml"
@@ -60,6 +69,7 @@ def test_load_valid_config(tmp_path: Path) -> None:
     assert cfg.build_dir == Path("build")
     assert cfg.assets_dir == Path("assets")
     assert cfg.robots_file == Path("seo/robots.txt")
+    assert cfg.organization is None
     assert cfg.languages == ["en", "fr"]
     assert cfg.reading_time_labels == {"en": "min read", "fr": "min de lecture"}
     assert cfg.back_labels == {"en": "Back", "fr": "Retour"}
@@ -74,6 +84,36 @@ def test_load_valid_config(tmp_path: Path) -> None:
     assert cfg.default_publish_hour == 13
     assert cfg.template_file == Path("theme/template.html")
     assert cfg.style_file == Path("theme/style.css")
+
+
+def test_load_organization(tmp_path: Path) -> None:
+    text: str = VALID_CONFIG.replace("seo:\n", "seo:\n" + ORGANIZATION)
+    cfg: config.BlogConfig = config.load_config(_write(tmp_path, text))
+    assert cfg.organization == config.OrganizationConfig(
+        name="Test Organization",
+        logo="https://test.example/logo.svg",
+        same_as=["https://profiles.example/test", "https://social.example/test"],
+    )
+
+
+@pytest.mark.parametrize(("original", "replacement", "field"), [
+    ('name: "Test Organization"', 'name: " "', r"seo\.organization\.name"),
+    ("https://test.example/logo.svg", "/logo.svg", r"seo\.organization\.logo"),
+    ("https://profiles.example/test", "https://", r"seo\.organization\.same_as\[0\]"),
+    ("https://social.example/test", "ftp://profiles.example/test", r"seo\.organization\.same_as"),
+    (
+        'same_as:\n      - "https://profiles.example/test"\n      - "https://social.example/test"',
+        "same_as: []",
+        r"seo\.organization\.same_as",
+    ),
+    ('site_url: "https://test.example"', 'site_url: "test.example"', r"general\.site_url"),
+])
+def test_reject_invalid_organization(
+    tmp_path: Path, original: str, replacement: str, field: str
+) -> None:
+    text: str = VALID_CONFIG.replace("seo:\n", "seo:\n" + ORGANIZATION)
+    with pytest.raises(config.ConfigError, match=field):
+        config.load_config(_write(tmp_path, text.replace(original, replacement)))
 
 
 def test_load_missing_file(tmp_path: Path) -> None:
