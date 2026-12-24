@@ -30,12 +30,9 @@ B values is used to modify the effect of time on the score. A lower B causes pos
 
 ## Known issues
 
-- The favicon is still the Gandi favicon also on Google Search Console
-
 - Tests with InoReader results
-  - The favicon is still the Gandi favicon (weird... why?)
+  - The favicon is not considered. Probably it doesn't manage the SVG favicon.
   - As there is no image on the pages, the listing is a bit sad (great background), maybe add the possibility to set a main image on each page (facultative)
-  - Check the best practices of RSS on https://kevincox.ca/2022/05/06/rss-feed-best-practices/
 
 ## URLs
 
@@ -43,9 +40,11 @@ B values is used to modify the effect of time on the score. A lower B causes pos
 
 ## Future plans
 
+- Add a Linter to ensure that the levels of headers are correct (starting at 1# and ensure that there is progression in the headers tags)
+- The "Pureblog" title should not be H1 on a post because it is the main header. It should have always only 1 H1 header -> the title.
+- Therefore, we need to handle correctly the headers defined by the user.
 - Support only 1 language (hide language switcher)
 
-- Check if the H1 in the body is OK based on aHref site audit
 - Ensure that the first language is the default language
 - When landing on the homepage, switch to the most appropriate language depending on the brower preferences
 - If the page is long (more than 1 scroll, add a "Back" link at the end of the article)
