@@ -1,5 +1,5 @@
 ---
-title: Customising the design, layout and typography
+title: Customising the design, the layout and the typography
 date: 2026-05-03
 excerpt: See how Pureblog displays headings, images and links, and find the template and stylesheet you can edit to customise your blog.
 ---

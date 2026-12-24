@@ -1,5 +1,5 @@
 ---
-title: Managing languages and post translations
+title: Managing languages and and the translations of the posts
 date: 2026-05-02
 excerpt: Learn how to configure languages and link translated posts, and how Pureblog provides a home page and RSS feed for each language.
 ---

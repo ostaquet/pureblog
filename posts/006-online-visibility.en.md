@@ -1,5 +1,5 @@
 ---
-title: Improving the online visibility of your blog
+title: Boosting your blog's online presence and making it easier for readers to find
 date: 2026-05-01
 excerpt: Learn how Pureblog uses metadata, sitemaps and RSS feeds, and how its build warnings help you prepare posts for search engines.
 ---
