@@ -1,5 +1,5 @@
 ---
-title: De online zichtbaarheid van je blog verbeteren
+title: Maak je blog online zichtbaarder en beter vindbaar voor lezers
 date: 2026-05-01
 excerpt: Ontdek hoe Pureblog metadata, sitemaps en RSS-feeds inzet en welke schrijfcontroles je helpen om je berichten publicatieklaar te maken.
 ---
