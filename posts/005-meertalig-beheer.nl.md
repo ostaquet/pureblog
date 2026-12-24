@@ -1,5 +1,5 @@
 ---
-title: Talen en vertalingen van berichten beheren in Pureblog
+title: Talen en vertalingen van berichten beheren
 date: 2026-05-02
 excerpt: Ontdek hoe je talen instelt en vertalingen aan elkaar koppelt, en hoe Pureblog voor elke taal een startpagina en RSS-feed aanmaakt.
 ---

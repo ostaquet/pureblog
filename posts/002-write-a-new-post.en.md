@@ -1,5 +1,5 @@
 ---
-title: How to write and organise a new blog post in Pureblog
+title: How to write and organise a new blog post
 date: 2026-05-04
 excerpt: This tutorial will guide you through writing a post on your Pureblog, and it is worth reading even if you have used other blog engines before.
 ---

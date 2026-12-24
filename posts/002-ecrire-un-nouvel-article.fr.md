@@ -1,5 +1,5 @@
 ---
-title: Comment rédiger et organiser un nouvel article dans Pureblog
+title: Comment rédiger, nommer et organiser un nouvel article
 date: 2026-05-04
 excerpt: Apprenez à nommer et structurer un article Pureblog, à renseigner son titre et sa description, puis à ajouter ses traductions.
 ---

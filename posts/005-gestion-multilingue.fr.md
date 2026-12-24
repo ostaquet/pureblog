@@ -1,5 +1,5 @@
 ---
-title: Gérer les langues et la traduction des articles dans Pureblog
+title: Gérer les langues et la traduction des articles
 date: 2026-05-02
 excerpt: Découvrez comment configurer les langues, relier les traductions des articles et proposer un accueil et un flux RSS par langue.
 ---

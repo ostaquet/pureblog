@@ -1,5 +1,5 @@
 ---
-title: Améliorer la visibilité en ligne de votre site Pureblog
+title: Améliorer la visibilité en ligne de votre blog
 date: 2026-05-01
 excerpt: Découvrez les métadonnées, le sitemap et les flux RSS de Pureblog, ainsi que les vérifications effectuées avant la publication.
 ---

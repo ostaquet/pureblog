@@ -1,5 +1,5 @@
 ---
-title: Een nieuw blogbericht schrijven en opbouwen in Pureblog
+title: Een nieuw blogbericht schrijven en opbouwen
 date: 2026-05-04
 excerpt: Deze tutorial begeleidt je bij het schrijven van een bericht op je Pureblog, en is het lezen waard, zelfs als je eerder andere blogengines hebt gebruikt.
 ---

@@ -1,5 +1,5 @@
 ---
-title: Personnaliser le design, la mise en page et la typographie de Pureblog
+title: Personnaliser le design, la mise en page et la typographie
 date: 2026-05-03
 excerpt: Quelques exemples de typographie, images et liens; ainsi que les fichiers clés pour adapter le design à votre goût.
 ---
