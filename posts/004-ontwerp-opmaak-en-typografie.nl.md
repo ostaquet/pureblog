@@ -1,5 +1,5 @@
 ---
-title: Het ontwerp, de opmaak en de typografie aanpassen
+title: Het ontwerp, de opmaak en de typografie van je blog aanpassen
 date: 2026-05-03
 excerpt: Enkele voorbeelden van typografie, afbeeldingen en links; evenals de belangrijkste bestanden om het ontwerp aan jouw smaak aan te passen.
 ---

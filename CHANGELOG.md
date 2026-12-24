@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fixed title-length warnings in the Dutch design and multilingual management guides.
 - Aligned the French and Dutch titles of the online visibility guide with the English title.
 - Aligned the English and Dutch titles of the post-writing guide with the French title.
 - Updated the English, French, and Dutch documentation titles, excerpts, and contribution guides to clear the build-time writing warnings (_0042-add_linter_).
