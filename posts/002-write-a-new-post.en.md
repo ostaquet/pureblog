@@ -1,6 +1,7 @@
 ---
 title: How to write, name and organise your new blog post
 date: 2026-05-04
+date_modified: 2026-12-24
 excerpt: This tutorial will guide you through writing a post on your Pureblog, and it is worth reading even if you have used other blog engines before.
 ---
 
@@ -27,7 +28,7 @@ date: 2026-05-07
 
 For simplicity, Pureblog only uses the date for posts. Since RSS feeds also require time and timezone, those are configured in the configuration file (`publish` section). The default timezone is `Europe/Brussels` (configurable via `publish.default_timezone`) and daylight saving time is handled automatically.
 
-Keep `date` as the original publication date. When you revise a post, you can add `date_modified: 2026-05-20` in the front matter (`YYYY-MM-DD`). Pureblog includes this date in the post’s structured data and uses the publication date if you leave it out.
+Keep `date` as the original publication date. When you make a substantial revision, add or update `date_modified` in the front matter, for example `date_modified: 2026-05-20` (`YYYY-MM-DD`). On the post page, Pureblog displays `2026-05-07 (last edition 2026-05-20)` if those are your publication and revision dates. Set the label for each language under `languages.last_edition_labels` in `config/config.yml`. If you leave out `date_modified`, only the publication date appears on the page.
 
 # Post description
 

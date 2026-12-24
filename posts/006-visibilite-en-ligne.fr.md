@@ -1,6 +1,7 @@
 ---
 title: Rendre votre blog plus visible en ligne et plus facile à trouver
 date: 2026-05-01
+date_modified: 2026-12-24
 excerpt: Découvrez les métadonnées, le sitemap et les flux RSS de Pureblog, ainsi que les vérifications effectuées avant la publication.
 ---
 
@@ -55,7 +56,7 @@ La page d’accueil de chaque langue utilise la description correspondante sous 
 
 Pureblog ajoute automatiquement à chaque page d’article des données structurées [Schema.org de type `BlogPosting`](https://schema.org/BlogPosting) au format JSON-LD. Les moteurs de recherche et les outils d’IA peuvent ainsi identifier le titre (`headline`), l’auteur (`author`), la date de publication (`datePublished`) et la date de dernière mise à jour (`dateModified`).
 
-Le titre et la date de publication viennent des champs `title` et `date` de l’en-tête de l’article. L’auteur est défini dans `config/config.yml` par `general.author`. Lorsque vous mettez à jour un article, ajoutez ou modifiez le champ `date_modified` dans son en-tête (par exemple, `date_modified: 2026-05-15`). Utilisez le format `YYYY-MM-DD`. Si ce champ est absent, Pureblog utilise la date de publication pour les deux dates dans les données structurées.
+Le titre et la date de publication viennent des champs `title` et `date` de l’en-tête de l’article. L’auteur est défini dans `config/config.yml` par `general.author`. Lorsque vous apportez une modification importante, renseignez `date_modified` dans l’en-tête (par exemple, `date_modified: 2026-05-15`). Pureblog utilise la même date dans `dateModified` et dans la mention visible « dernière mise à jour ». Si ce champ est absent, Pureblog utilise la date de publication pour les deux dates dans les données structurées.
 
 Pour identifier l’organisation qui publie votre blog, ajoutez un bloc `seo.organization` à `config/config.yml`. Pureblog ajoute un élément [Schema.org de type `Organization`](https://schema.org/Organization) à la page racine et à la page d’accueil de chaque langue. Son champ `url` reprend `general.site_url`.
 

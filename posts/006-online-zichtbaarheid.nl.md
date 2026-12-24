@@ -1,6 +1,7 @@
 ---
 title: Maak je blog online zichtbaarder en beter vindbaar voor lezers
 date: 2026-05-01
+date_modified: 2026-12-24
 excerpt: Ontdek hoe Pureblog metadata, sitemaps en RSS-feeds inzet en welke schrijfcontroles je helpen om je berichten publicatieklaar te maken.
 ---
 
@@ -55,7 +56,7 @@ De startpagina van elke taal gebruikt de bijbehorende metabeschrijving onder `la
 
 Pureblog voegt automatisch [Schema.org-gegevens van het type `BlogPosting`](https://schema.org/BlogPosting) toe aan elke berichtpagina in JSON-LD-formaat. Zo kunnen zoekmachines en AI-tools de titel (`headline`), auteur (`author`), publicatiedatum (`datePublished`) en laatste wijzigingsdatum (`dateModified`) herkennen.
 
-De titel en publicatiedatum komen uit `title` en `date` in de front matter van het bericht. De auteur wordt ingesteld via `general.author` in `config/config.yml`. Als je een bericht bijwerkt, voeg je `date_modified` toe aan de front matter of pas je de bestaande waarde aan (bijvoorbeeld `date_modified: 2026-05-15`). Gebruik het formaat `YYYY-MM-DD`. Laat je dit veld weg, dan gebruikt Pureblog de publicatiedatum voor beide datums in de gestructureerde gegevens.
+De titel en publicatiedatum komen uit `title` en `date` in de front matter van het bericht. De auteur wordt ingesteld via `general.author` in `config/config.yml`. Stel bij een ingrijpende wijziging `date_modified` in de front matter in (bijvoorbeeld `date_modified: 2026-05-15`). Pureblog gebruikt dezelfde datum in `dateModified` en bij de zichtbare aanduiding ‘laatst bijgewerkt’. Laat je dit veld weg, dan gebruikt Pureblog de publicatiedatum voor beide datums in de gestructureerde gegevens.
 
 Wil je aangeven welke organisatie je blog publiceert? Voeg dan een blok `seo.organization` toe aan `config/config.yml`. Pureblog voegt een [Schema.org-item van het type `Organization`](https://schema.org/Organization) toe aan de rootpagina en de startpagina van elke taal. Het veld `url` komt uit `general.site_url`.
 

@@ -60,6 +60,8 @@ seo:
 # reading_time_labels : Localized suffix shown next to the reading-time number
 #                       on post and index pages (e.g. "5 min read"). Every
 #                       language listed in 'codes' must have an entry here.
+# last_edition_labels : Localized label before the last modification date on
+#                       post pages. Every language in 'codes' needs an entry.
 # back_labels         : Localized "back to index" link shown at the top of
 #                       each post page. Every language listed in 'codes' must
 #                       have an entry here.
@@ -76,6 +78,10 @@ languages:
     en: "min read"
     fr: "min de lecture"
     nl: "min leestijd"
+  last_edition_labels:
+    en: "last edition"
+    fr: "dernière mise à jour"
+    nl: "laatst bijgewerkt"
   back_labels:
     en: "← Back"
     fr: "← Retour"

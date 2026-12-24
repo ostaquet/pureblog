@@ -1,6 +1,7 @@
 ---
 title: Boosting your online presence and making it easier for readers to find
 date: 2026-05-01
+date_modified: 2026-12-24
 excerpt: Learn how Pureblog uses metadata, sitemaps and RSS feeds, and how its build warnings help you prepare posts for search engines.
 ---
 
@@ -55,7 +56,7 @@ Each language's landing page uses the corresponding description under `languages
 
 Pureblog automatically adds [Schema.org `BlogPosting`](https://schema.org/BlogPosting) structured data to every post page in JSON-LD format. It gives search engines and AI tools a machine-readable way to identify the headline (`headline`), author (`author`), publication date (`datePublished`), and last update (`dateModified`).
 
-The headline and publication date come from the post's `title` and `date` in the front matter. The author comes from `general.author` in `config/config.yml`. When you update a post, add or update `date_modified` in its front matter (for example, `date_modified: 2026-05-15`). Use the `YYYY-MM-DD` format. If you omit it, Pureblog uses the publication date for both dates in the structured data.
+The headline and publication date come from the post's `title` and `date` in the front matter. The author comes from `general.author` in `config/config.yml`. When you make a substantial update, set `date_modified` in the front matter (for example, `date_modified: 2026-05-15`). Pureblog uses the same date in `dateModified` and in the visible “last edition” label. If you omit it, Pureblog uses the publication date for both dates in the structured data.
 
 To identify the organization behind your blog, add an `seo.organization` block to `config/config.yml`. Pureblog adds a [Schema.org `Organization`](https://schema.org/Organization) item to the root page and each language homepage. The item's `url` comes from `general.site_url`.
 

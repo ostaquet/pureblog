@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Post pages show the optional `date_modified` next to the publication date using `languages.last_edition_labels`. The displayed date matches `dateModified` in the post’s structured data (_0046-modified_date_).
 - Configurable Schema.org `Organization` JSON-LD on the root and language homepages, with a name, site URL, logo, and official `sameAs` links (_0045-add_organization_schema_).
 - Build-time warnings for language landing page meta descriptions outside 110–160 characters. Landing pages use the matching `languages.meta_descriptions` entry and escape it for HTML (_0044-add_meta_for_landing_).
 - Post pages include Schema.org `BlogPosting` JSON-LD with the headline, author, publication date, and an optional `date_modified` date that defaults to the publication date (_0043-improve_ai_reading_).

@@ -105,6 +105,10 @@ article time {
     margin-bottom: 0.2rem;
 }
 
+article time.last-edition {
+    text-transform: none;
+}
+
 .reading-time {
     font-family: system-ui, -apple-system, sans-serif;
     font-size: 0.8rem;

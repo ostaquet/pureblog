@@ -87,6 +87,11 @@ def _make_config(
             "fr": "min de lecture",
             "nl": "min leestijd",
         },
+        last_edition_labels={
+            "en": "last edition",
+            "fr": "dernière mise à jour",
+            "nl": "laatst bijgewerkt",
+        },
         back_labels={"en": "← Back", "fr": "← Retour", "nl": "← Terug"},
         meta_descriptions={
             "en": "Test blog in English. Read the sample posts to see how Pureblog "
@@ -339,9 +344,19 @@ def test_build_emits_blog_posting_schema_only_on_article_pages(tmp_path: Path) -
             "datePublished": "2026-01-15",
             "dateModified": modified,
         }
-        assert opening_tag not in (build_dir / lang / "index.html").read_text()
+        index: str = (build_dir / lang / "index.html").read_text(encoding="utf-8")
+        assert opening_tag not in index
+        assert 'class="last-edition"' not in index
     assert opening_tag not in (build_dir / "index.html").read_text()
     assert opening_tag not in (build_dir / "404.html").read_text()
+    en_post: str = (build_dir / "en/hello/index.html").read_text(encoding="utf-8")
+    fr_post: str = (build_dir / "fr/bonjour/index.html").read_text(encoding="utf-8")
+    assert '<time>2026-01-15</time><span class="reading-time">' in en_post
+    assert 'class="last-edition"' not in en_post
+    assert (
+        '<time>2026-01-15</time> <time class="last-edition" datetime="2026-01-20">'
+        '(dernière mise à jour 2026-01-20)</time>'
+    ) in fr_post
 
 
 def test_blog_posting_schema_escapes_script_end_tag(tmp_path: Path) -> None:

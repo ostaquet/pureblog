@@ -176,6 +176,19 @@ class BlogBuilder:
             "sameAs": organization.same_as,
         })
 
+    def render_post_dates(self, post: Post) -> str:
+        """Show publication and, when supplied, the last edition date."""
+        published: str = html.escape(post["date"])
+        publication_time: str = f"<time>{published}</time>"
+        if "date_modified" not in post:
+            return publication_time
+        modified: str = post["date_modified"]
+        label: str = html.escape(self.cfg.last_edition_labels[post["lang"]])
+        return (
+            f'{publication_time} <time class="last-edition" datetime="{modified}">'
+            f"({label} {modified})</time>"
+        )
+
     def build_post_pages(
         self,
         lang: str,
@@ -214,7 +227,7 @@ class BlogBuilder:
                     f"<article>"
                     f'<h1>{post["title"]}</h1>'
                     f'<div class="meta">'
-                    f'<time>{post["date"]}</time>'
+                    f'{self.render_post_dates(post)}'
                     f'<span class="reading-time">{reading_time_str}</span>'
                     f"</div>"
                     f"{rewrite_post_html_for_page(post['html'], '../..', self.cfg.posts_dir.name)}"

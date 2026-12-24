@@ -22,6 +22,9 @@ languages:
   reading_time_labels:
     en: "min read"
     fr: "min de lecture"
+  last_edition_labels:
+    en: "last edition"
+    fr: "dernière mise à jour"
   back_labels:
     en: "Back"
     fr: "Retour"
@@ -72,6 +75,7 @@ def test_load_valid_config(tmp_path: Path) -> None:
     assert cfg.organization is None
     assert cfg.languages == ["en", "fr"]
     assert cfg.reading_time_labels == {"en": "min read", "fr": "min de lecture"}
+    assert cfg.last_edition_labels == {"en": "last edition", "fr": "dernière mise à jour"}
     assert cfg.back_labels == {"en": "Back", "fr": "Retour"}
     assert cfg.meta_descriptions == {
         "en": "Test blog in English.", "fr": "Blog de test en français."
@@ -185,6 +189,15 @@ def test_load_missing_back_label(tmp_path: Path) -> None:
     text: str = VALID_CONFIG.replace('    fr: "Retour"\n', "")
     with pytest.raises(
         config.ConfigError, match="Missing label for language 'fr'"
+    ):
+        config.load_config(_write(tmp_path, text))
+
+
+def test_load_missing_last_edition_label(tmp_path: Path) -> None:
+    text: str = VALID_CONFIG.replace('    fr: "dernière mise à jour"\n', "")
+    with pytest.raises(
+        config.ConfigError,
+        match=r"Missing label for language 'fr' in 'languages\.last_edition_labels'",
     ):
         config.load_config(_write(tmp_path, text))
 

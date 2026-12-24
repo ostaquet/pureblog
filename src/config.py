@@ -37,6 +37,7 @@ class BlogConfig:
     robots_file: Path
     languages: list[str]
     reading_time_labels: dict[str, str]
+    last_edition_labels: dict[str, str]
     back_labels: dict[str, str]
     meta_descriptions: dict[str, str]
     not_found_labels: dict[str, str]
@@ -227,6 +228,9 @@ def load_config(config_path: Path) -> BlogConfig:
     reading_time_labels: dict[str, str] = _require_lang_map(
         languages_section, "languages", "reading_time_labels", languages
     )
+    last_edition_labels: dict[str, str] = _require_lang_map(
+        languages_section, "languages", "last_edition_labels", languages
+    )
     back_labels: dict[str, str] = _require_lang_map(
         languages_section, "languages", "back_labels", languages
     )
@@ -265,6 +269,7 @@ def load_config(config_path: Path) -> BlogConfig:
         robots_file=robots_file,
         languages=languages,
         reading_time_labels=reading_time_labels,
+        last_edition_labels=last_edition_labels,
         back_labels=back_labels,
         meta_descriptions=meta_descriptions,
         not_found_labels=not_found_labels,

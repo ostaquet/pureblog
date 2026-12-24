@@ -64,6 +64,10 @@ languages:
     en: "min read"
     fr: "min de lecture"
     nl: "min leestijd"
+  last_edition_labels:
+    en: "last edition"
+    fr: "dernière mise à jour"
+    nl: "laatst bijgewerkt"
   back_labels:
     en: "← Back"
     fr: "← Retour"
