@@ -1,7 +1,7 @@
 ---
-title: Visibilité en ligne
+title: Améliorer la visibilité en ligne de votre site Pureblog
 date: 2026-05-01
-excerpt: Pureblog intègre de base un ensemble de mécanisme pour améliorer la visibilité de votre Pureblog sur les moteurs de recherche et dans les LLMs. Découvrez les solutions mises en place telles que les balises SEO (Search Engine Optimization), les sitemaps et les flux RSS.
+excerpt: Découvrez les métadonnées, le sitemap et les flux RSS de Pureblog, ainsi que les vérifications effectuées avant la publication.
 ---
 
 La visibilité de votre contenu en ligne est un point clé à ne pas négliger si vous souhaitez construire votre audience ou plus humblement partager vos réflexions. Pureblog a été conçu dès le départ pour permettre le meilleur référencement de votre contenu sur les moteurs de recherches (Google, Bing, etc) et sur les LLMs (ChatGPT, Claude, Gemini, etc).

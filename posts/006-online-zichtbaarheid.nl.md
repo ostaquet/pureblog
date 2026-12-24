@@ -1,7 +1,7 @@
 ---
-title: Online zichtbaarheid
+title: De online zichtbaarheid van je Pureblog-site verbeteren
 date: 2026-05-01
-excerpt: Pureblog bevat van bij de start een reeks mechanismen om de zichtbaarheid van je Pureblog op zoekmachines en in LLM's te verbeteren. Ontdek de ingebouwde oplossingen zoals SEO-tags (Search Engine Optimization), sitemaps en RSS-feeds.
+excerpt: Ontdek hoe Pureblog metadata, sitemaps en RSS-feeds inzet en welke schrijfcontroles je helpen om je berichten publicatieklaar te maken.
 ---
 
 De zichtbaarheid van je inhoud online is een belangrijk punt om niet uit het oog te verliezen als je een publiek wilt opbouwen of meer bescheiden je gedachten wilt delen. Pureblog is van meet af aan ontworpen om de beste indexering van je inhoud op zoekmachines (Google, Bing, enz.) en op LLM's (ChatGPT, Claude, Gemini, enz.) mogelijk te maken.

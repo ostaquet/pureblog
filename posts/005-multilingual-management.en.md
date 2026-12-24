@@ -1,7 +1,7 @@
 ---
-title: Multilingual management
+title: Managing languages and post translations in Pureblog
 date: 2026-05-02
-excerpt: Multilingual integration is a key strength of Pureblog. Discover how Pureblog is different and how languages are handled to ensure the best user experience and the best SEO.
+excerpt: Learn how to configure languages and link translated posts, and how Pureblog provides a home page and RSS feed for each language.
 ---
 
 Pureblog is first and foremost a multilingual blog engine. It was created after many attempts with existing solutions (WordPress, Ghost, Bearblog, Drupal, Chirpy/Jekyll). With each attempt, multilingual handling felt more like a hack than something integrated into the engine. Hacks work visually for the visitor but negatively impact SEO and the user experience when used with an RSS feed.

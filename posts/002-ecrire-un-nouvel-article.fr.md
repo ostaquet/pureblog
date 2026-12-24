@@ -1,7 +1,7 @@
 ---
-title: Ecrire un nouvel article de blog
+title: Comment rédiger et organiser un nouvel article dans Pureblog
 date: 2026-05-04
-excerpt: Ce tutoriel vous guidera sur la façon d'écrire un article sur votre Pureblog, et il vaut la peine d'être lu même si vous avez utilisé d'autres moteurs de blog auparavant.
+excerpt: Apprenez à nommer et structurer un article Pureblog, à renseigner son titre et sa description, puis à ajouter ses traductions.
 ---
 
 Ce tutoriel vous guidera sur la façon d'écrire un article sur votre Pureblog.

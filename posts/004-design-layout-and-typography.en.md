@@ -1,7 +1,7 @@
 ---
-title: Design, layout and typography
+title: Customising the design, layout and typography of Pureblog
 date: 2026-05-03
-excerpt: Some examples of typography, images and links; as well as the key files to adapt the design to your taste.
+excerpt: See how Pureblog displays headings, images and links, and find the template and stylesheet you can edit to customise your blog.
 ---
 
 Pureblog is built around a minimalist design that covers the needs of publishing blog posts.

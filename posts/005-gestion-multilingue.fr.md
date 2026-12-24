@@ -1,7 +1,7 @@
 ---
-title: Gestion multilingue
+title: Gérer les langues et la traduction des articles dans Pureblog
 date: 2026-05-02
-excerpt: L'intégration multilingue est un point clé de Pureblog. Découvrez en quoi Pureblog est différent et comment les langues sont gérées pour assurer la meilleure expérience utilisateur et le meilleur référencement.
+excerpt: Découvrez comment configurer les langues, relier les traductions des articles et proposer un accueil et un flux RSS par langue.
 ---
 
 Pureblog est avant tout un moteur de blog multilingue. Il a été créé après avoir fait de nombreux essais avec des solutions existantes (WordPress, Ghost, Bearblog, Drupal, Chirpy/Jekyll). A chaque tentative, la gestion multilingue relevait plus du bidouillage que de la gestion intégrée dans le moteur. Les bidouilles fonctionnent d'un point de vue visuel pour le visiteur mais ont un impact négatif sur le référencement et l'expérience utilisateur dans le cas d'un usage avec un flux RSS.

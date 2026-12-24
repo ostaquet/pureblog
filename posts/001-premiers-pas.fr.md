@@ -1,7 +1,7 @@
 ---
-title: Premiers pas
+title: Premiers pas avec Pureblog pour publier votre propre site
 date: 2026-05-05
-excerpt: Pureblog est un moteur de blog statique et minimaliste avec la meilleure gestion de contenu multilingue. Découvrez les bases de Pureblog dans cette vue d'ensemble. Vous apprendrez comment installer, configurer et utiliser votre premier site web basé sur Pureblog, ainsi que le déployer sur un serveur web.
+excerpt: Installez Pureblog, configurez votre site et prévisualisez-le en local avant de le mettre en ligne sur un serveur web.
 ---
 
 # Qu'est-ce que Pureblog ?

@@ -1,7 +1,7 @@
 ---
-title: Getting started
+title: Getting started with Pureblog and publishing your site
 date: 2026-05-05
-excerpt: Pureblog is a static, minimalist blog engine with the best multilingual content management. Discover the basics of Pureblog in this overview. You will learn how to install, configure and use your first Pureblog-based website, as well as deploy it to a web server.
+excerpt: Set up your own Pureblog, configure it for your site, preview it locally, and learn how to publish it on a web server.
 ---
 
 # What is Pureblog?

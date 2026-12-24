@@ -1,7 +1,7 @@
 ---
-title: Online visibility
+title: Improving the online visibility of your Pureblog site
 date: 2026-05-01
-excerpt: Pureblog ships with a set of mechanisms to improve the visibility of your Pureblog on search engines and in LLMs. Discover the built-in solutions such as SEO tags (Search Engine Optimization), sitemaps and RSS feeds.
+excerpt: Learn how Pureblog uses metadata, sitemaps and RSS feeds, and how its build warnings help you prepare posts for search engines.
 ---
 
 The visibility of your content online is a key point not to be overlooked if you want to build your audience or, more humbly, share your thoughts. Pureblog has been designed from the ground up to allow the best ranking of your content on search engines (Google, Bing, etc.) and on LLMs (ChatGPT, Claude, Gemini, etc.).

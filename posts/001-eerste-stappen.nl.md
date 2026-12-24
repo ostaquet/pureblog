@@ -1,7 +1,7 @@
 ---
-title: Eerste stappen
+title: Aan de slag met Pureblog en je eigen website publiceren
 date: 2026-05-05
-excerpt: Pureblog is een statische, minimalistische blogengine met het beste meertalige contentbeheer. Ontdek de basis van Pureblog in dit overzicht. Je leert hoe je je eerste op Pureblog gebaseerde website installeert, configureert en gebruikt, en hoe je deze op een webserver implementeert.
+excerpt: Installeer Pureblog, configureer je eigen site en bekijk het resultaat op je computer voordat je de site op een webserver publiceert.
 ---
 
 # Wat is Pureblog?

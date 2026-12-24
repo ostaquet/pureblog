@@ -1,7 +1,7 @@
 ---
-title: Meertalig beheer
+title: Talen en vertalingen van berichten beheren in Pureblog
 date: 2026-05-02
-excerpt: Meertalige integratie is een sterk punt van Pureblog. Ontdek hoe Pureblog anders is en hoe talen worden beheerd om de beste gebruikerservaring en de beste SEO te garanderen.
+excerpt: Ontdek hoe je talen instelt en vertalingen aan elkaar koppelt, en hoe Pureblog voor elke taal een startpagina en RSS-feed aanmaakt.
 ---
 
 Pureblog is in de eerste plaats een meertalige blogengine. Het is gemaakt na talloze pogingen met bestaande oplossingen (WordPress, Ghost, Bearblog, Drupal, Chirpy/Jekyll). Bij elke poging voelde de meertalige afhandeling meer aan als geknutsel dan als iets dat geïntegreerd was in de engine. Geknutsel werkt visueel voor de bezoeker, maar heeft een negatieve impact op SEO en gebruikerservaring bij gebruik met een RSS-feed.
