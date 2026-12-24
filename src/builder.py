@@ -220,7 +220,7 @@ class BlogBuilder:
                 f"{excerpt_html}"
                 f"</article>"
             )
-        index_content: str = "\n".join(items)
+        index_content: str = "\n".join([f"<h1>{html.escape(self.cfg.site_title)}</h1>", *items])
         page: str = template.substitute(
             title=self.cfg.site_title,
             lang=lang,
@@ -366,7 +366,7 @@ class BlogBuilder:
             f"<style>\n{css}</style>\n"
             "</head>\n<body>\n"
             "<header>\n"
-            f'    <h1><a href="{home_url}">{site_title_escaped}</a></h1>\n'
+            f'    <p class="site-title"><a href="{home_url}">{site_title_escaped}</a></p>\n'
             f"    {switcher}\n"
             "</header>\n"
             "<main>\n"

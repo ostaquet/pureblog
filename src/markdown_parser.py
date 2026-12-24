@@ -1,16 +1,19 @@
 """Markdown to HTML rendering for blog posts.
 
 Centralizes the conversion of Markdown bodies into HTML so the builder
-stays focused on file orchestration. Supported syntax is documented in
-`docs/markdown-cheatsheet.md`.
+stays focused on file orchestration.
 """
 
 from __future__ import annotations
+
+from collections.abc import Iterator
+from typing import Protocol
 
 import markdown
 from markdown.core import Markdown
 from markdown.extensions import Extension
 from markdown.inlinepatterns import SimpleTagInlineProcessor
+from markdown.treeprocessors import Treeprocessor
 
 
 # A leading empty group is required: SimpleTagInlineProcessor uses
@@ -33,10 +36,31 @@ class _StrikethroughExtension(Extension):
         )
 
 
+class _HeadingTree(Protocol):
+    tag: str
+
+    def iter(self) -> Iterator[_HeadingTree]: ...
+
+
+class _PostHeadingProcessor(Treeprocessor):
+    """Reserve h1 for the page title and keep the deepest headings at h6."""
+
+    def run(self, root: _HeadingTree) -> None:
+        for heading in root.iter():
+            if heading.tag in ("h1", "h2", "h3", "h4", "h5"):
+                level: int = int(heading.tag[1]) + 1
+                heading.tag = f"h{level}"
+
+
+class _PostHeadingExtension(Extension):
+    def extendMarkdown(self, md: Markdown) -> None:
+        md.treeprocessors.register(_PostHeadingProcessor(md), "pureblog-headings", 5)
+
+
 def render_markdown(text: str) -> str:
     """Convert a Markdown body into HTML.
 
-    Supports headers (``#``..``####``), emphasis (``**bold**``,
+    Body headings start at h2 and are capped at h6. Also supports emphasis (``**bold**``,
     ``_italic_``, ``~~strike~~``), unordered and ordered lists,
     blockquotes (``>``), inline code (`` `code` ``) and fenced code
     blocks (``` ``` ```).
@@ -44,5 +68,6 @@ def render_markdown(text: str) -> str:
     extensions: list[str | Extension] = [
         "fenced_code",
         _StrikethroughExtension(),
+        _PostHeadingExtension(),
     ]
     return markdown.markdown(text, extensions=extensions)

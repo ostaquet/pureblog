@@ -1257,13 +1257,14 @@ def test_build_creates_404_page(tmp_path: Path) -> None:
     assert (build_dir / "404.html").exists()
 
 
-def test_build_404_page_contains_not_found_label(tmp_path: Path) -> None:
+def test_build_404_page_has_one_main_heading(tmp_path: Path) -> None:
     blog: builder.BlogBuilder
     build_dir: Path
     blog, build_dir = _build(tmp_path, {"001-hello.en.md": SAMPLE_POST})
     blog.build_site()
     page: str = (build_dir / "404.html").read_text()
-    assert "Page not found" in page
+    assert "<h1>Page not found</h1>" in page
+    assert page.count("<h1>") == 1
 
 
 def test_build_404_page_home_link_is_absolute(tmp_path: Path) -> None:

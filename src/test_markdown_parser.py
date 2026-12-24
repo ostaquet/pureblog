@@ -1,25 +1,33 @@
 """Unit tests for the Markdown parser."""
 
+import pytest
+
 from markdown_parser import render_markdown
 
 
 # --- Headers ---
 
 
-def test_header_h1() -> None:
-    assert "<h1>Title</h1>" in render_markdown("# Title")
+@pytest.mark.parametrize(
+    ("source", "level"),
+    [
+        ("# Title", 2),
+        ("## Title", 3),
+        ("### Title", 4),
+        ("#### Title", 5),
+        ("##### Title", 6),
+        ("###### Title", 6),
+        ("Title\n=====", 2),
+        ("Title\n-----", 3),
+    ],
+)
+def test_heading_level(source: str, level: int) -> None:
+    assert render_markdown(source) == f"<h{level}>Title</h{level}>"
 
 
-def test_header_h2() -> None:
-    assert "<h2>Title</h2>" in render_markdown("## Title")
-
-
-def test_header_h3() -> None:
-    assert "<h3>Title</h3>" in render_markdown("### Title")
-
-
-def test_header_h4() -> None:
-    assert "<h4>Title</h4>" in render_markdown("#### Title")
+def test_heading_in_fenced_code_is_preserved() -> None:
+    html: str = render_markdown("```\n# Title\n```")
+    assert "<pre><code># Title\n</code></pre>" in html
 
 
 # --- Emphasis ---

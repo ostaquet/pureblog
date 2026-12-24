@@ -8,7 +8,7 @@ La visibilité de votre contenu en ligne est un point clé à ne pas négliger s
 
 Cette page explique les fonctionnalités intégrées à Pureblog qui améliore la visibilité de votre contenu.
 
-## Les signaux web essentiels (_back to the basics_)
+# Les signaux web essentiels (_back to the basics_)
 
 Les signaux web essentiels (_Core Web Vitals_) sont des métriques Google évaluant l'expérience utilisateur réelle d'un site web via la vitesse de chargement (_LCP_), la réactivité (_INP_) et la stabilité visuelle (_CLS_). Ils sont essentiels pour le SEO (_Search Engine Optimization_ ou facteurs de classement), ils ciblent des seuils spécifiques, notamment un _LCP_ ≤ 2,5 s, un _INP_ ≤ 200 ms et un _CLS_ ≤ 0,1, analysés dans la [Google Search Console](https://search.google.com/search-console).
 
@@ -25,7 +25,7 @@ Ces éléments sont pris en charge par Pureblog de deux manières :
 
 ![Performance de Pureblog sur Google Search Console](assets/img/lighthouse_performance.png)
 
-## Les éléments clés du référencement
+# Les éléments clés du référencement
 
 Tous les éléments clés du référencement sont gérés dans Pureblog.
 
@@ -51,7 +51,7 @@ Chaque article de blog possède une description (`excerpt` dans l'entête de vot
 
 La page racine, qui redirige les visiteurs vers la langue par défaut, possède également une meta description. Configurez une description par langue sous `languages.meta_descriptions` dans `config/config.yml`. La description de la première langue de `languages.codes` est utilisée sur la page racine.
 
-## La séparation entre le titre et l'URL
+# La séparation entre le titre et l'URL
 
 De nombreux blog utilisent le titre de la page comme URL. Nous pensons que c'est une mauvaise idée. En effet, le titre de la page peut contenir des mots "vides" (comme des "un", "les", etc). Or, l'URL ne nécessite pas ces mots "vides". L'URL doit être la plus courte possible et contenir les mots clés utiles au référencement. De plus, un changement dans le titre de la page pour une correction ne devrait pas casser les URLs déjà référencées sur d'autres sites ou dans les moteurs de recherche.
 
@@ -63,7 +63,7 @@ L'URL, quant à elle, est composée à partir du nom de fichier de l'article. Le
 
 Donc, un fichier portant le nom `002-ecrire-nouvel-article.fr.md` sera référencé sur l'URL `/fr/ecrire-nouvel-article/`.
 
-## Le sitemap
+# Le sitemap
 
 Un sitemap (plan de site) est un fichier XML répertoriant les pages, vidéos et fichiers essentiels d'un site web pour les moteurs de recherche. Il agit comme une carte, facilitant le travail des robots d'indexation (crawl) pour découvrir et indexer efficacement le contenu, notamment pour les nouveaux sites ou les structures complexes.
 
@@ -82,7 +82,7 @@ Le fichier sitemap est disponible à l'URL <https://www.example.com/sitemap.xml>
 
 Exemple de sitemap pour ce Pureblog : <https://www.pureblog.dev/sitemap.xml>.
 
-## Les flux RSS
+# Les flux RSS
 
 Le flux RSS (_Really Simple Syndication_) est un format de fichier XML qui permet de syndiquer et de diffuser automatiquement des contenus web (articles, actualités, podcasts) fréquemment mis à jour. Il permet aux utilisateurs de s'abonner à leurs sites favoris et de recevoir les nouvelles mises à jour sans avoir à visiter chaque site individuellement.
 
@@ -101,7 +101,7 @@ Chaque article contient :
 - Le moment de publication qui est composé de la date mentionnée dans l'entête de votre article (tag `date`) et la configuration (`publish.default_timezone` et `publish.default_publish_hour`).
 - Un lien permanent qui se base sur le nom du fichier de votre article (le fameux `slug`). ⚠️ Il est important de ne pas trop changer ces _slugs_ sous peine d'impacter négativement le référencement dans les moteurs de recherche.
 
-## Les fichiers de configuration pour les moteurs de recherches et les LLMs
+# Les fichiers de configuration pour les moteurs de recherches et les LLMs
 
 Pureblog gère également un fichier de configuration supplémentaire pour les moteurs de recherche et les LLMs.
 
@@ -111,6 +111,6 @@ Pureblog se base sur le fichier `robots.txt` référencé dans la configuration 
 
 Le fichier `robots.txt` est disponible à l'URL <https://www.pureblog.dev/robots.txt>.
 
-## Autres fonctionnalités utiles
+# Autres fonctionnalités utiles
 
 Pureblog est compatible avec les modes liseuses des navigateurs web sans altération de la mise en page.

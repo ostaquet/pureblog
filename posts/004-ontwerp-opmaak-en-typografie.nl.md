@@ -10,20 +10,21 @@ Pureblog is gebouwd rond een minimalistisch ontwerp dat voldoet aan de behoeften
 
 ## Koppen en sectietitels
 
+Pureblog gebruikt het veld `title` uit de front matter als de `<h1>` van de pagina. Gebruik in de tekst `#` voor een hoofdsectie (`<h2>`) en `##` voor een subsectie (`<h3>`). Zowel `#####` als `######` wordt weergegeven als `<h6>`, het diepste kopniveau in HTML.
+
+Hieronder staan drie koppen die onder deze subsectie vallen:
+
 ```
-# Kop niveau 1
-## Kop niveau 2
-### Kop niveau 3
-#### Kop niveau 4
+### Kop weergegeven als h4
+#### Kop weergegeven als h5
+##### Kop weergegeven als h6
 ```
 
-# Kop niveau 1
+### Kop weergegeven als h4
 
-## Kop niveau 2
+#### Kop weergegeven als h5
 
-### Kop niveau 3
-
-#### Kop niveau 4
+##### Kop weergegeven als h6
 
 ## Paragrafen en opmaak
 

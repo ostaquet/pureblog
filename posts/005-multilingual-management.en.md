@@ -6,7 +6,7 @@ excerpt: Multilingual integration is a key strength of Pureblog. Discover how Pu
 
 Pureblog is first and foremost a multilingual blog engine. It was created after many attempts with existing solutions (WordPress, Ghost, Bearblog, Drupal, Chirpy/Jekyll). With each attempt, multilingual handling felt more like a hack than something integrated into the engine. Hacks work visually for the visitor but negatively impact SEO and the user experience when used with an RSS feed.
 
-## Home pages and indexes
+# Home pages and indexes
 
 The home pages of the different languages are differentiated by a URL extension. This makes it possible to keep one RSS feed per language so that visitors can read the posts of your Pureblog in their preferred language.
 
@@ -23,7 +23,7 @@ The default language is used to redirect from the base URL of your Pureblog. For
 
 Every page of your Pureblog contains a language switcher, including the home pages. This switcher lets the visitor quickly switch to the language of their choice.
 
-## RSS feeds and the sitemap
+# RSS feeds and the sitemap
 
 Each language has its own RSS feed. This allows visitors to follow the posts of your Pureblog in their favourite language. RSS feeds are always attached under a language URL, of the form <https://www.pureblog.dev/en/feed.xml>.
 
@@ -31,7 +31,7 @@ The sitemap is unique for the entire site. It contains the home pages and the po
 
 To learn more about RSS feeds and sitemaps, see [the page on online visibility](posts/006-online-visibility.en.md).
 
-## Links between languages for the same post
+# Links between languages for the same post
 
 To improve SEO, a post can have a different URL depending on the language. This is also a difference compared to traditional blog engines.
 
@@ -50,7 +50,7 @@ As mentioned above, every page of your Pureblog contains a language switcher. Th
 
 When a post exists in one language but not in the others, a warning is shown during site generation.
 
-## Language configuration
+# Language configuration
 
 The available languages are listed in the `config/config.yml` configuration file in the `languages` section. This section contains a set of parameters allowing you to fine-tune the language configuration.
 
@@ -76,7 +76,7 @@ The first language code is the default language of your Pureblog.
 
 The `languages.reading_time_labels` and `languages.back_labels` parameters are the labels used during site generation to indicate the reading time of a post and the back-to-home label.
 
-## What happens if a post exists in only one language?
+# What happens if a post exists in only one language?
 
 The home pages, the sitemap and the RSS feeds rely exclusively on the presence of post files. So, if a file does not exist (the NL version, for example), the dutch version of the post does not appear anywhere on your Pureblog.
 
@@ -84,7 +84,7 @@ If the post is not available in a language, the language switcher shows the lang
 
 When a post exists in one language but not in the others, a warning is shown during site generation.
 
-## Does Pureblog work with a single language?
+# Does Pureblog work with a single language?
 
 Yes, Pureblog can be used with a single language. In that case, simply list a single language code in the configuration file (`languages.codes`).
 

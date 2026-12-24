@@ -4,7 +4,7 @@ date: 2026-05-05
 excerpt: Pureblog is a static, minimalist blog engine with the best multilingual content management. Discover the basics of Pureblog in this overview. You will learn how to install, configure and use your first Pureblog-based website, as well as deploy it to a web server.
 ---
 
-## What is Pureblog?
+# What is Pureblog?
 
 Pureblog is a static, minimalist blog engine with enhanced support for content written in multiple languages. Pureblog converts content written in Markdown into a static website.
 
@@ -12,7 +12,7 @@ It has no trackers and not a single line of JavaScript. The design is intentiona
 
 **The only thing that really matters is your content.**
 
-## Preparing your own Pureblog repository
+# Preparing your own Pureblog repository
 
 To start building your own Pureblog, all you need to do is _fork_ the main Pureblog repository.
 
@@ -26,7 +26,7 @@ To do so:
 
 You now have a Pureblog repository in your GitHub space.
 
-## Setting up the environment
+# Setting up the environment
 
 Make sure you have what you need to use Pureblog on your machine. Specifically, you need Git, Python 3.13+ and Make.
 
@@ -68,7 +68,7 @@ The system will install the dependencies and trigger a build of the Pureblog you
 
 You can now go to <http://localhost:8000> to browse the Pureblog running on your computer.
 
-## Usage and configuration
+# Usage and configuration
 
 There are a few things to know about your Pureblog.
 
@@ -94,7 +94,7 @@ Or run the build together with an HTTP server to preview the result at <http://l
 make serve
 ```
 
-### Sections of the configuration file
+## Sections of the configuration file
 
 The `config/config.yml` file is organised into five sections, all of which are mandatory:
 
@@ -114,7 +114,7 @@ Feel free to read the article on [writing a new post](posts/002-write-a-new-post
 
 To start from a clean build, you can delete the output folder with `make clean`.
 
-## Publishing your Pureblog online
+# Publishing your Pureblog online
 
 Your Pureblog is ready to be published in the `build/` directory. When you copy this content to a web server, you can immediately browse your pages.
 

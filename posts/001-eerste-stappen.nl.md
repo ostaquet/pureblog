@@ -4,7 +4,7 @@ date: 2026-05-05
 excerpt: Pureblog is een statische, minimalistische blogengine met het beste meertalige contentbeheer. Ontdek de basis van Pureblog in dit overzicht. Je leert hoe je je eerste op Pureblog gebaseerde website installeert, configureert en gebruikt, en hoe je deze op een webserver implementeert.
 ---
 
-## Wat is Pureblog?
+# Wat is Pureblog?
 
 Pureblog is een statische, minimalistische blogengine met verbeterde ondersteuning voor inhoud die in meerdere talen is geschreven. Pureblog zet inhoud die in Markdown is geschreven om naar een statische website.
 
@@ -12,7 +12,7 @@ Het bevat geen trackers en geen enkele regel JavaScript. Het ontwerp is bewust m
 
 **Het enige wat echt telt, is je inhoud.**
 
-## Je eigen Pureblog-repository voorbereiden
+# Je eigen Pureblog-repository voorbereiden
 
 Om aan je eigen Pureblog te beginnen, hoef je alleen maar een _fork_ te maken van de hoofdrepository van Pureblog.
 
@@ -26,7 +26,7 @@ Daarvoor:
 
 Je hebt nu een Pureblog-repository in je GitHub-ruimte.
 
-## De omgeving opzetten
+# De omgeving opzetten
 
 Zorg ervoor dat je beschikt over wat nodig is om Pureblog op je machine te gebruiken. Concreet heb je Git, Python 3.13+ en Make nodig.
 
@@ -68,7 +68,7 @@ Het systeem zal de afhankelijkheden installeren en een build van de Pureblog die
 
 Je kunt nu naar <http://localhost:8000> gaan om door de Pureblog op je computer te bladeren.
 
-## Gebruik en configuratie
+# Gebruik en configuratie
 
 Er zijn enkele dingen die je over je Pureblog moet weten.
 
@@ -94,7 +94,7 @@ Of voer de build samen met een HTTP-server uit om het resultaat te bekijken op <
 make serve
 ```
 
-### Secties van het configuratiebestand
+## Secties van het configuratiebestand
 
 Het bestand `config/config.yml` is georganiseerd in vijf secties, die alle verplicht zijn:
 
@@ -114,7 +114,7 @@ Lees gerust het artikel over [het schrijven van een nieuwe post](posts/002-een-n
 
 Om vanuit een schone build te starten, kun je de uitvoermap verwijderen met `make clean`.
 
-## Je Pureblog online publiceren
+# Je Pureblog online publiceren
 
 Je Pureblog is klaar om gepubliceerd te worden in de map `build/`. Wanneer je deze inhoud naar een webserver kopieert, kun je meteen door je pagina's bladeren.
 

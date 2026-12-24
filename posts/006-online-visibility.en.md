@@ -8,7 +8,7 @@ The visibility of your content online is a key point not to be overlooked if you
 
 This page explains the features built into Pureblog that improve the visibility of your content.
 
-## Core Web Vitals (_back to the basics_)
+# Core Web Vitals (_back to the basics_)
 
 Core Web Vitals are Google metrics that evaluate the real user experience of a website through loading speed (_LCP_), responsiveness (_INP_) and visual stability (_CLS_). They are essential for SEO (_Search Engine Optimization_, i.e. ranking factors); they target specific thresholds, namely an _LCP_ ≤ 2.5 s, an _INP_ ≤ 200 ms and a _CLS_ ≤ 0.1, analysed in the [Google Search Console](https://search.google.com/search-console).
 
@@ -25,7 +25,7 @@ These elements are addressed by Pureblog in two ways:
 
 ![Performance of Pureblog on Google Search Console](assets/img/lighthouse_performance.png)
 
-## Key SEO elements
+# Key SEO elements
 
 All key SEO elements are handled by Pureblog.
 
@@ -51,7 +51,7 @@ Each blog post has a description (`excerpt` in the front matter of your post). T
 
 The root page, which redirects visitors to the default language, also has a meta description. Configure one description per language under `languages.meta_descriptions` in `config/config.yml`. The description for the first language in `languages.codes` is used on the root page.
 
-## Separation between title and URL
+# Separation between title and URL
 
 Many blogs use the page title as the URL. We think that's a bad idea. Indeed, the page title may contain "stop" words (such as "the", "an", etc.). The URL does not need those "stop" words. The URL should be as short as possible and contain keywords useful for SEO. Furthermore, a change in the page title to fix a typo should not break URLs already referenced on other sites or in search engines.
 
@@ -63,7 +63,7 @@ The URL, on the other hand, is built from the post filename. The filename has th
 
 So a file named `002-write-new-post.en.md` will be served at the URL `/en/write-new-post/`.
 
-## The sitemap
+# The sitemap
 
 A sitemap is an XML file that lists the essential pages, videos and files of a website for search engines. It acts as a map, helping crawlers discover and index content efficiently, especially for new sites or complex structures.
 
@@ -82,7 +82,7 @@ The sitemap file is available at the URL <https://www.example.com/sitemap.xml> a
 
 Example sitemap for this Pureblog: <https://www.pureblog.dev/sitemap.xml>.
 
-## RSS feeds
+# RSS feeds
 
 The RSS feed (_Really Simple Syndication_) is an XML file format used to syndicate and automatically distribute frequently updated web content (articles, news, podcasts). It allows users to subscribe to their favourite sites and receive new updates without having to visit each site individually.
 
@@ -101,7 +101,7 @@ Each article contains:
 - The publication moment, made up of the date in the front matter of your post (`date` tag) and the configuration (`publish.default_timezone` and `publish.default_publish_hour`).
 - A permalink built from the filename of your post (the famous `slug`). ⚠️ It is important not to change these _slugs_ too much, otherwise it will negatively impact ranking on search engines.
 
-## Configuration files for search engines and LLMs
+# Configuration files for search engines and LLMs
 
 Pureblog also handles an additional configuration file for search engines and LLMs.
 
@@ -111,6 +111,6 @@ Pureblog uses the `robots.txt` file referenced in the configuration (`config/con
 
 The `robots.txt` file is available at the URL <https://www.pureblog.dev/robots.txt>.
 
-## Other useful features
+# Other useful features
 
 Pureblog is compatible with browser reader modes without altering the layout.

@@ -10,20 +10,21 @@ Pureblog est conçu autour d'un design minimaliste permettant de couvrir les bes
 
 ## Titres et titres de sections
 
+Pureblog utilise le champ `title` de l'en-tête comme titre `<h1>` de la page. Dans le corps de l'article, utilisez `#` pour une section principale (`<h2>`), puis `##` pour une sous-section (`<h3>`). Les niveaux `#####` et `######` donnent tous deux un `<h6>`, le niveau de titre le plus profond en HTML.
+
+Voici trois titres imbriqués dans cette sous-section :
+
 ```
-# Titre niveau 1
-## Titre niveau 2
-### Titre niveau 3
-#### Titre niveau 4
+### Titre affiché en h4
+#### Titre affiché en h5
+##### Titre affiché en h6
 ```
 
-# Titre niveau 1
+### Titre affiché en h4
 
-## Titre niveau 2
+#### Titre affiché en h5
 
-### Titre niveau 3
-
-#### Titre niveau 4
+##### Titre affiché en h6
 
 ## Paragraphes et formatage
 

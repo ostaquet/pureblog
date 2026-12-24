@@ -6,7 +6,7 @@ excerpt: Meertalige integratie is een sterk punt van Pureblog. Ontdek hoe Purebl
 
 Pureblog is in de eerste plaats een meertalige blogengine. Het is gemaakt na talloze pogingen met bestaande oplossingen (WordPress, Ghost, Bearblog, Drupal, Chirpy/Jekyll). Bij elke poging voelde de meertalige afhandeling meer aan als geknutsel dan als iets dat geïntegreerd was in de engine. Geknutsel werkt visueel voor de bezoeker, maar heeft een negatieve impact op SEO en gebruikerservaring bij gebruik met een RSS-feed.
 
-## Startpagina's en indexen
+# Startpagina's en indexen
 
 De startpagina's van de verschillende talen worden onderscheiden door een URL-uitbreiding. Hierdoor kan per taal een RSS-feed behouden blijven, zodat de bezoeker de berichten van je Pureblog in zijn voorkeurstaal kan lezen.
 
@@ -23,7 +23,7 @@ De standaardtaal wordt gebruikt voor de doorverwijzing vanaf de basis-URL van je
 
 Elke pagina van je Pureblog bevat een taalwisselaar (_language switcher_), inclusief de startpagina's. Met deze wisselaar kan de bezoeker snel naar de gewenste taal overschakelen.
 
-## RSS-feeds en de sitemap
+# RSS-feeds en de sitemap
 
 Elke taal heeft zijn eigen RSS-feed. Hiermee kunnen bezoekers de berichten van je Pureblog in hun voorkeurstaal volgen. RSS-feeds zijn altijd gekoppeld onder een taal-URL, in de vorm <https://www.pureblog.dev/nl/feed.xml>.
 
@@ -31,7 +31,7 @@ De sitemap is uniek voor de gehele site. Hij bevat de startpagina's en de berich
 
 Voor meer over RSS-feeds en sitemaps, zie [de pagina over online zichtbaarheid](posts/006-online-zichtbaarheid.nl.md).
 
-## Links tussen talen voor hetzelfde bericht
+# Links tussen talen voor hetzelfde bericht
 
 Om de SEO te verbeteren kan een bericht een andere URL hebben afhankelijk van de taal. Dit is ook een verschil ten opzichte van traditionele blogengines.
 
@@ -50,7 +50,7 @@ Zoals hierboven vermeld, bevat elke pagina van je Pureblog een taalwisselaar. De
 
 Wanneer een bericht in één taal bestaat maar niet in de andere, wordt tijdens de generatie van de site een waarschuwing weergegeven.
 
-## Taalconfiguratie
+# Taalconfiguratie
 
 De beschikbare talen zijn opgegeven in het configuratiebestand `config/config.yml` in de sectie `languages`. Deze sectie bevat een reeks parameters waarmee je de taalconfiguratie kunt fijn afstellen.
 
@@ -76,7 +76,7 @@ De eerste taalcode is de standaardtaal van je Pureblog.
 
 De parameters `languages.reading_time_labels` en `languages.back_labels` zijn de labels die tijdens het genereren van de site worden gebruikt om het aantal leesminuten van een bericht en het terug-naar-startpagina-label aan te geven.
 
-## Wat gebeurt er als een bericht slechts in één taal bestaat?
+# Wat gebeurt er als een bericht slechts in één taal bestaat?
 
 De startpagina's, de sitemap en de RSS-feeds steunen uitsluitend op de aanwezigheid van berichtbestanden. Als een bestand niet bestaat (bv. de NL-versie), verschijnt het bericht dus nergens op je Pureblog.
 
@@ -84,7 +84,7 @@ Als het bericht niet beschikbaar is in een taal, toont de taalwisselaar de doorg
 
 Wanneer een bericht in één taal bestaat maar niet in de andere, wordt tijdens de generatie van de site een waarschuwing weergegeven.
 
-## Werkt Pureblog met één enkele taal?
+# Werkt Pureblog met één enkele taal?
 
 Ja, Pureblog kan met één enkele taal worden gebruikt. In dat geval volstaat het om één taalcode op te geven in het configuratiebestand (`languages.codes`).
 

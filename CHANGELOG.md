@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Page titles are the only `h1` on generated content pages. Markdown body headings start at `h2` for `#` and stop at `h6`; the site banner uses regular text (_0041-html_tags_management_).
 - The title is a link to the current language and not to the default language.
 
 ## [1.1.1]

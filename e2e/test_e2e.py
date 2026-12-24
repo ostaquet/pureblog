@@ -93,10 +93,11 @@ def test_sitemap_lists_all_language_indexes() -> None:
 def test_markdown_post_renders_headers(page: Page) -> None:
     page.goto(f"{BASE_URL}/en/markdown-format/")
     article = page.locator("main article")
-    expect(article.locator("h1", has_text="This is a header 1")).to_have_count(1)
-    expect(article.locator("h2", has_text="This is a header 2")).to_have_count(1)
-    expect(article.locator("h3", has_text="This is a header 3")).to_have_count(1)
-    expect(article.locator("h4", has_text="This is a header 4")).to_have_count(1)
+    expect(page.locator("h1")).to_have_text("Markdown format")
+    expect(article.locator("h2", has_text="This is a header 1")).to_have_count(1)
+    expect(article.locator("h3", has_text="This is a header 2")).to_have_count(1)
+    expect(article.locator("h4", has_text="This is a header 3")).to_have_count(1)
+    expect(article.locator("h5", has_text="This is a header 4")).to_have_count(1)
 
 
 def test_markdown_post_renders_emphasis(page: Page) -> None:
@@ -186,9 +187,13 @@ def test_post_renders_link_variants(page: Page) -> None:
     page.wait_for_url(f"{BASE_URL}/en/hello-world/")
 
 
-def test_header_h1_uses_site_title(page: Page) -> None:
+def test_index_has_one_main_heading_and_a_site_banner(page: Page) -> None:
     page.goto(f"{BASE_URL}/en/")
-    expect(page.locator("header h1")).to_have_text("Example's Blog")
+    expect(page.locator("h1")).to_have_count(1)
+    expect(page.locator("main h1")).to_have_text("Example's Blog")
+    banner_link = page.locator("header .site-title a")
+    expect(banner_link).to_have_text("Example's Blog")
+    expect(banner_link).to_have_attribute("href", "../en/")
 
 
 def test_footer_shows_author_and_year(page: Page) -> None:

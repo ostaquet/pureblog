@@ -6,7 +6,7 @@ excerpt: L'intégration multilingue est un point clé de Pureblog. Découvrez en
 
 Pureblog est avant tout un moteur de blog multilingue. Il a été créé après avoir fait de nombreux essais avec des solutions existantes (WordPress, Ghost, Bearblog, Drupal, Chirpy/Jekyll). A chaque tentative, la gestion multilingue relevait plus du bidouillage que de la gestion intégrée dans le moteur. Les bidouilles fonctionnent d'un point de vue visuel pour le visiteur mais ont un impact négatif sur le référencement et l'expérience utilisateur dans le cas d'un usage avec un flux RSS.
 
-## Les pages d'accueil et les index
+# Les pages d'accueil et les index
 
 Les pages d'accueil des différentes langues sont différenciées par une extension de l'URL. Ceci permet de garder un flux RSS par langue afin que le visiteur puisse lire les articles de votre Pureblog dans sa langue préférée.
 
@@ -23,7 +23,7 @@ La langue par défaut est utilisée pour faire une redirection à partir de l'UR
 
 Toutes les pages de votre Pureblog contiennent un sélecteur de langue (_language switcher_); y compris les pages d'accueil. Ce sélecteur permet au visiteur de basculer rapidement sur la langue de son choix.
 
-## Les flux RSS et le sitemap
+# Les flux RSS et le sitemap
 
 Chaque langue possède son propre flux RSS. Ceci permet au visiteur de suivre les articles de votre Pureblog dans sa langue favorite. Les flux RSS sont toujours attachés sous une URL de langue de la manière <https://www.pureblog.dev/fr/feed.xml>.
 
@@ -31,7 +31,7 @@ Le sitemap est unique pour l'intégralité du site. Il contient les pages d'accu
 
 Pour en savoir plus sur les flux RSS et les sitemaps, consultez [la page sur la visibilité en ligne](posts/006-visibilite-en-ligne.fr.md).
 
-## Les liens entre les langues pour un même article
+# Les liens entre les langues pour un même article
 
 Pour améliorer le référencement, un article peut avoir une URL différenciée selon la langue. C'est également une différence par rapport aux moteurs de blog traditionnels.
 
@@ -50,7 +50,7 @@ Comme indiqué plus haut, chaque page de votre Pureblog contient un sélecteur d
 
 Lorsqu'un article existe dans une langue mais pas dans les autres, un avertissement s'affiche lors de la génération du site.
 
-## La configuration des langues
+# La configuration des langues
 
 Les langues disponibles sont indiquées dans le fichier de configuration `config/config.yml` dans la section `languages`. Cette section contient un ensemble de paramètres permettant d'ajuster la configuration des langues.
 
@@ -76,7 +76,7 @@ Le premier code langue est la langue par défaut de votre Pureblog.
 
 Les paramètres `languages.reading_time_labels` et `languages.back_labels` sont les libellés qui sont utilisés lors de la génération du site pour indiquer le nombre de minutes de lecture d'un article et le libellé de retour à la page d'accueil.
 
-## Que se passe-t-il si un article existe dans une seule langue ?
+# Que se passe-t-il si un article existe dans une seule langue ?
 
 Les pages d'accueil, le sitemap et les flux RSS se basent exclusivement sur la présence des fichiers d'articles. Donc, si un fichier n'existe pas (la version NL par exemple), l'article écrit en néerlandais n'apparaît nulle part sur votre Pureblog.
 
@@ -84,7 +84,7 @@ Si l'article n'est pas disponible dans une langue, le sélecteur de langue indiq
 
 Lorsqu'un article existe dans une langue mais pas dans les autres, un avertissement s'affiche lors de la génération du site.
 
-## Est-ce que Pureblog fonctionne pour une seule langue ?
+# Est-ce que Pureblog fonctionne pour une seule langue ?
 
 Oui, Pureblog peut être utilisé avec une seule langue. Dans ce cas, il suffit d'indiquer un seul code langue dans le fichier de configuration (`languages.codes`).
 

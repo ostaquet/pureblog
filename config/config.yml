@@ -13,7 +13,7 @@
 # General
 # -----------------------------------------------------------------------------
 # site_title : Human-readable name of the blog. Shown in <title>, the header
-#              h1, the RSS feed and as default page title for the index pages.
+#              banner, the RSS feed and as page title for the index pages.
 # site_url   : Absolute base URL of the deployed site (no trailing slash).
 #              Used for RSS <link>/<guid> elements. Update before deployment.
 # author     : Name of the blog author. Injected into the page footer next to

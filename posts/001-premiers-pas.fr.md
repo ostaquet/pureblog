@@ -4,7 +4,7 @@ date: 2026-05-05
 excerpt: Pureblog est un moteur de blog statique et minimaliste avec la meilleure gestion de contenu multilingue. Découvrez les bases de Pureblog dans cette vue d'ensemble. Vous apprendrez comment installer, configurer et utiliser votre premier site web basé sur Pureblog, ainsi que le déployer sur un serveur web.
 ---
 
-## Qu'est-ce que Pureblog ?
+# Qu'est-ce que Pureblog ?
 
 Pureblog est un moteur de blog statique et minimaliste avec un support amélioré pour les contenus rédigés en plusieurs langues. Pureblog convertit des contenus écrits en Markdown vers un site web statique.
 
@@ -12,7 +12,7 @@ Il n'a aucun trackers et aucune ligne de Javascript. Le design est volontairemen
 
 **La seule chose qui compte vraiment, c'est votre contenu.**
 
-## Préparer votre propre dépôt Pureblog
+# Préparer votre propre dépôt Pureblog
 
 Pour commencer à construire votre propre Pureblog, il vous suffit de faire un _fork_ du dépôt (_repository_) principal de Pureblog.
 
@@ -26,7 +26,7 @@ Pour ce faire :
 
 Vous avez maintenant un dépôt Pureblog dans votre espace GitHub.
 
-## Mettre en place l'environnement
+# Mettre en place l'environnement
 
 Assurez-vous d'avoir les éléments nécessaires pour l'utilisation de Pureblog sur votre machine. Concrètement, vous avez besoin de Git, Python 3.13+ et Make.
 
@@ -68,7 +68,7 @@ Le système va installer les dépendances et lancer une génération du Pureblog
 
 Vous pouvez maintenant aller sur <http://localhost:8000> pour naviguer sur le Pureblog qui est sur votre ordinateur.
 
-## Utilisation et configuration
+# Utilisation et configuration
 
 Dans votre Pureblog, il y a quelques éléments à savoir.
 
@@ -94,7 +94,7 @@ Ou encore lancer la génération et un serveur HTTP pour visualiser le résultat
 make serve
 ```
 
-### Sections du fichier de configuration
+## Sections du fichier de configuration
 
 Le fichier `config/config.yml` est organisé en cinq sections, toutes obligatoires :
 
@@ -114,7 +114,7 @@ N'hésitez pas à lire l'article concernant [la rédaction d'un nouvel article](
 
 Pour repartir d'une génération propre, vous pouvez supprimer le dossier de sortie avec `make clean`.
 
-## Publier votre Pureblog sur Internet
+# Publier votre Pureblog sur Internet
 
 Votre Pureblog est prêt à être publié dans le dossier `build/`. Lorsque vous copiez-collez l'intégralité de ce contenu sur un serveur web, vous pouvez immédiatement naviguer sur vos pages.
 

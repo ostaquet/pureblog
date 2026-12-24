@@ -10,20 +10,21 @@ Pureblog is built around a minimalist design that covers the needs of publishing
 
 ## Headings and section titles
 
+Pureblog uses the `title` in the front matter as the page's `<h1>`. Start the post body with `#` for a main section (`<h2>`), then use `##` for a subsection (`<h3>`). Both `#####` and `######` render as `<h6>`, the deepest HTML heading level.
+
+Here are three headings nested under this subsection:
+
 ```
-# Heading level 1
-## Heading level 2
-### Heading level 3
-#### Heading level 4
+### Heading rendered as h4
+#### Heading rendered as h5
+##### Heading rendered as h6
 ```
 
-# Heading level 1
+### Heading rendered as h4
 
-## Heading level 2
+#### Heading rendered as h5
 
-### Heading level 3
-
-#### Heading level 4
+##### Heading rendered as h6
 
 ## Paragraphs and formatting
 

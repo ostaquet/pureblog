@@ -8,7 +8,7 @@ De zichtbaarheid van je inhoud online is een belangrijk punt om niet uit het oog
 
 Deze pagina legt de in Pureblog ingebouwde functies uit die de zichtbaarheid van je inhoud verbeteren.
 
-## Core Web Vitals (_back to the basics_)
+# Core Web Vitals (_back to the basics_)
 
 Core Web Vitals zijn metrieken van Google die de echte gebruikerservaring van een website beoordelen via laadsnelheid (_LCP_), reactievermogen (_INP_) en visuele stabiliteit (_CLS_). Ze zijn essentieel voor SEO (_Search Engine Optimization_, of rangschikkingsfactoren); ze richten zich op specifieke drempelwaarden, namelijk een _LCP_ ≤ 2,5 s, een _INP_ ≤ 200 ms en een _CLS_ ≤ 0,1, geanalyseerd in de [Google Search Console](https://search.google.com/search-console).
 
@@ -25,7 +25,7 @@ Deze elementen worden in Pureblog op twee manieren behandeld:
 
 ![Prestaties of Pureblog op Google Search Console](assets/img/lighthouse_performance.png)
 
-## Belangrijke SEO-elementen
+# Belangrijke SEO-elementen
 
 Alle belangrijke SEO-elementen worden door Pureblog beheerd.
 
@@ -51,7 +51,7 @@ Elk blogbericht heeft een beschrijving (`excerpt` in de front matter van je beri
 
 Ook de rootpagina, die bezoekers doorstuurt naar de standaardtaal, heeft een metabeschrijving. Configureer één beschrijving per taal onder `languages.meta_descriptions` in `config/config.yml`. De beschrijving van de eerste taal in `languages.codes` wordt op de rootpagina gebruikt.
 
-## Het onderscheid tussen titel en URL
+# Het onderscheid tussen titel en URL
 
 Veel blogs gebruiken de paginatitel als URL. Wij vinden dat een slecht idee. De paginatitel kan immers "leeg-woorden" bevatten (zoals "de", "een", enz.). De URL heeft die "leeg-woorden" niet nodig. De URL moet zo kort mogelijk zijn en sleutelwoorden bevatten die nuttig zijn voor SEO. Bovendien zou een wijziging in de paginatitel om een typfout te corrigeren geen reeds elders of in zoekmachines geïndexeerde URLs mogen breken.
 
@@ -63,7 +63,7 @@ De URL daarentegen wordt opgebouwd uit de bestandsnaam van het bericht. De besta
 
 Een bestand met de naam `002-schrijf-nieuw-bericht.nl.md` zal dus worden aangeboden onder de URL `/nl/schrijf-nieuw-bericht/`.
 
-## De sitemap
+# De sitemap
 
 Een sitemap is een XML-bestand dat de essentiële pagina's, video's en bestanden van een website oplijst voor zoekmachines. Hij fungeert als een kaart en helpt crawlers om inhoud efficiënt te ontdekken en te indexeren, vooral voor nieuwe sites of complexe structuren.
 
@@ -82,7 +82,7 @@ Het sitemap-bestand is beschikbaar op de URL <https://www.example.com/sitemap.xm
 
 Voorbeeld van een sitemap voor deze Pureblog: <https://www.pureblog.dev/sitemap.xml>.
 
-## RSS-feeds
+# RSS-feeds
 
 De RSS-feed (_Really Simple Syndication_) is een XML-bestandsformaat waarmee frequent bijgewerkte webcontent (artikels, nieuws, podcasts) kan worden gesyndiceerd en automatisch verspreid. Hiermee kunnen gebruikers zich abonneren op hun favoriete sites en nieuwe updates ontvangen zonder elke site afzonderlijk te moeten bezoeken.
 
@@ -101,7 +101,7 @@ Elk artikel bevat:
 - Het publicatiemoment dat is samengesteld uit de datum in de front matter van je bericht (tag `date`) en de configuratie (`publish.default_timezone` en `publish.default_publish_hour`).
 - Een permalink op basis van de bestandsnaam van je bericht (de bekende `slug`). ⚠️ Het is belangrijk om deze _slugs_ niet te veel te wijzigen, anders heeft het een negatieve impact op de rangschikking in zoekmachines.
 
-## Configuratiebestanden voor zoekmachines en LLM's
+# Configuratiebestanden voor zoekmachines en LLM's
 
 Pureblog beheert ook een aanvullend configuratiebestand voor zoekmachines en LLM's.
 
@@ -111,6 +111,6 @@ Pureblog steunt op het bestand `robots.txt` waarnaar wordt verwezen in de config
 
 Het bestand `robots.txt` is beschikbaar op de URL <https://www.pureblog.dev/robots.txt>.
 
-## Andere nuttige functies
+# Andere nuttige functies
 
 Pureblog is compatibel met de leesmodi van webbrowsers zonder dat de lay-out wordt aangetast.
