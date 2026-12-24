@@ -51,6 +51,14 @@ Elk blogbericht heeft een beschrijving (`excerpt` in de front matter van je beri
 
 Ook de rootpagina, die bezoekers doorstuurt naar de standaardtaal, heeft een metabeschrijving. Configureer één beschrijving per taal onder `languages.meta_descriptions` in `config/config.yml`. De beschrijving van de eerste taal in `languages.codes` wordt op de rootpagina gebruikt.
 
+# Schrijfcontroles tijdens de build
+
+Met `make build` controleert Pureblog elk bericht en meldt het eventuele problemen in de console. Elke waarschuwing noemt het Markdown-bestand en stelt een oplossing voor. Waarschuwingen stoppen de build niet.
+
+- Gebruik je koppen in de tekst, begin dan met `#` en ga telkens één niveau dieper (`#`, dan `##`, dan `###`). Je kunt direct terug naar elk hoger niveau.
+- Schrijf in de front matter een `title` van 50–70 tekens en een `excerpt` van 110–160 tekens. Een ontbrekend fragment geeft een waarschuwing, ook al genereert Pureblog een vervangende beschrijving.
+- Neem minstens 50 woorden op in de weergegeven berichttekst. De front matter telt niet mee.
+
 # Het onderscheid tussen titel en URL
 
 Veel blogs gebruiken de paginatitel als URL. Wij vinden dat een slecht idee. De paginatitel kan immers "leeg-woorden" bevatten (zoals "de", "een", enz.). De URL heeft die "leeg-woorden" niet nodig. De URL moet zo kort mogelijk zijn en sleutelwoorden bevatten die nuttig zijn voor SEO. Bovendien zou een wijziging in de paginatitel om een typfout te corrigeren geen reeds elders of in zoekmachines geïndexeerde URLs mogen breken.

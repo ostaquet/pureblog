@@ -51,6 +51,14 @@ Chaque article de blog possède une description (`excerpt` dans l'entête de vot
 
 La page racine, qui redirige les visiteurs vers la langue par défaut, possède également une meta description. Configurez une description par langue sous `languages.meta_descriptions` dans `config/config.yml`. La description de la première langue de `languages.codes` est utilisée sur la page racine.
 
+# Vérifications de rédaction lors de la génération
+
+Lorsque vous lancez `make build`, Pureblog vérifie chaque article et signale les problèmes dans la console. Chaque avertissement indique le fichier Markdown et propose une correction. Les avertissements ne bloquent pas la génération du site.
+
+- Si le corps de l’article contient des titres, commencez par `#` et descendez d’un seul niveau à la fois (`#`, puis `##`, puis `###`). Vous pouvez remonter directement à n’importe quel niveau supérieur.
+- Dans l’en-tête, rédigez un `title` de 50 à 70 caractères et un `excerpt` de 110 à 160 caractères. Un extrait manquant déclenche un avertissement, même si Pureblog génère une description de remplacement.
+- Le corps de l’article tel qu’il est affiché doit contenir au moins 50 mots. L’en-tête n’entre pas dans le calcul.
+
 # La séparation entre le titre et l'URL
 
 De nombreux blog utilisent le titre de la page comme URL. Nous pensons que c'est une mauvaise idée. En effet, le titre de la page peut contenir des mots "vides" (comme des "un", "les", etc). Or, l'URL ne nécessite pas ces mots "vides". L'URL doit être la plus courte possible et contenir les mots clés utiles au référencement. De plus, un changement dans le titre de la page pour une correction ne devrait pas casser les URLs déjà référencées sur d'autres sites ou dans les moteurs de recherche.

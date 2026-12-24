@@ -12,6 +12,7 @@ import yaml
 
 from config import BlogConfig
 from markdown_parser import render_markdown
+from post_linter import warn_post_content
 
 
 class Post(TypedDict):
@@ -88,7 +89,7 @@ class BlogBuilder:
         """Glob, parse, and sort all posts by date descending."""
         posts: list[Post] = []
         for p in sorted(self.cfg.posts_dir.glob("*.md")):
-            post: Post = parse_post(p)
+            post: Post = parse_post(p, lint=True)
             if post.get("lang") not in self.cfg.languages:
                 raise ValueError(f"Language not defined in configuration for file {p}")
             posts.append(post)
@@ -586,22 +587,27 @@ def group_translations(posts: list[Post]) -> dict[str, dict[str, Post]]:
     return groups
 
 
-def parse_post(filepath: Path) -> Post:
+def parse_post(filepath: Path, *, lint: bool = False) -> Post:
     """Read a markdown file with YAML frontmatter, return post dict."""
     raw: str = filepath.read_text(encoding="utf-8")
     parts: list[str] = raw.split("---", 2)
     frontmatter: str = parts[1]
     body: str = parts[2]
     metadata: dict[str, Any] = yaml.safe_load(frontmatter)
-    content: str = render_markdown(body)
+    title: str = metadata["title"]
+    excerpt: str = metadata.get("excerpt", "")
+    heading_levels: list[int] | None = [] if lint else None
+    content: str = render_markdown(body, heading_levels=heading_levels)
+    if heading_levels is not None:
+        warn_post_content(filepath.name, title, excerpt or "", content, heading_levels)
     post_id: str
     slug: str
     lang: str
     post_id, slug, lang = split_stem(filepath.stem)
     return {
-        "title": metadata["title"],
+        "title": title,
         "date": str(metadata["date"]),
-        "excerpt": metadata.get("excerpt", ""),
+        "excerpt": excerpt,
         "reading_time": estimate_reading_time(body),
         "post_id": post_id,
         "slug": slug,

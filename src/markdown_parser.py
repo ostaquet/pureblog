@@ -45,29 +45,41 @@ class _HeadingTree(Protocol):
 class _PostHeadingProcessor(Treeprocessor):
     """Reserve h1 for the page title and keep the deepest headings at h6."""
 
+    def __init__(self, md: Markdown, heading_levels: list[int] | None) -> None:
+        super().__init__(md)
+        self.heading_levels: list[int] | None = heading_levels
+
     def run(self, root: _HeadingTree) -> None:
         for heading in root.iter():
-            if heading.tag in ("h1", "h2", "h3", "h4", "h5"):
-                level: int = int(heading.tag[1]) + 1
-                heading.tag = f"h{level}"
+            if heading.tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+                level: int = int(heading.tag[1])
+                if self.heading_levels is not None:
+                    self.heading_levels.append(level)
+                heading.tag = f"h{min(level + 1, 6)}"
 
 
 class _PostHeadingExtension(Extension):
+    def __init__(self, heading_levels: list[int] | None) -> None:
+        super().__init__()
+        self.heading_levels: list[int] | None = heading_levels
+
     def extendMarkdown(self, md: Markdown) -> None:
-        md.treeprocessors.register(_PostHeadingProcessor(md), "pureblog-headings", 5)
+        processor: _PostHeadingProcessor = _PostHeadingProcessor(md, self.heading_levels)
+        md.treeprocessors.register(processor, "pureblog-headings", 5)
 
 
-def render_markdown(text: str) -> str:
+def render_markdown(text: str, *, heading_levels: list[int] | None = None) -> str:
     """Convert a Markdown body into HTML.
 
     Body headings start at h2 and are capped at h6. Also supports emphasis (``**bold**``,
     ``_italic_``, ``~~strike~~``), unordered and ordered lists,
     blockquotes (``>``), inline code (`` `code` ``) and fenced code
     blocks (``` ``` ```).
+    If provided, heading_levels collects the original Markdown levels in order.
     """
     extensions: list[str | Extension] = [
         "fenced_code",
         _StrikethroughExtension(),
-        _PostHeadingExtension(),
+        _PostHeadingExtension(heading_levels),
     ]
     return markdown.markdown(text, extensions=extensions)

@@ -290,6 +290,56 @@ def test_load_posts_rejects_unknown_language(tmp_path: Path) -> None:
 # --- Integration tests ---
 
 
+def test_build_warns_about_post_content_without_blocking(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    filename: str = "001-hello.en.md"
+    source: str = "---\ntitle: Short title\ndate: 2026-01-15\n---\n\n## Too deep\n"
+    source += "\n#### Another skip\n\nA paragraph.\n"
+    blog: builder.BlogBuilder
+    build_dir: Path
+    blog, build_dir = _build(tmp_path, {filename: source}, languages=["en"])
+    blog.build_site()
+    captured: CaptureResult[str] = capsys.readouterr()
+    warnings: list[str] = captured.err.splitlines()
+    assert len(warnings) == 5
+    assert all(warning.startswith(f"Warning: {filename}:") for warning in warnings)
+    assert "Title is 11 characters; write a title of 50–70 characters" in captured.err
+    assert "Excerpt is 0 characters; set `excerpt`" in captured.err
+    assert "heading 1 skips a level (##); use # here" in captured.err
+    assert "heading 2 skips a level (####); use ### here" in captured.err
+    assert "Post body has 6 words; add text to reach at least 50 words" in captured.err
+    assert (build_dir / "en" / "hello" / "index.html").is_file()
+    assert (build_dir / "en" / "feed.xml").is_file()
+
+
+@pytest.mark.parametrize(("title_length", "excerpt_length"), [(50, 110), (70, 160)])
+def test_build_accepts_post_content_at_limits(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], title_length: int, excerpt_length: int
+) -> None:
+    title: str = "a" * title_length
+    excerpt: str = "e" * excerpt_length
+    body: str = "Main\n====\n\n## Subsection\n\n```\n###### example\n```\n\n# Return\n\n"
+    body += "word " * 46
+    source: str = f"---\ntitle: {title}\ndate: 2026-01-15\nexcerpt: {excerpt}\n---\n\n{body}"
+    blog: builder.BlogBuilder
+    blog, _ = _build(tmp_path, {"001-hello.en.md": source}, languages=["en"])
+    blog.build_site()
+    assert capsys.readouterr().err == ""
+
+
+def test_build_keeps_going_when_word_counter_rejects_raw_html(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    source: str = SAMPLE_POST + "\n<div>\n<![unknown]>\n</div>\n"
+    blog: builder.BlogBuilder
+    build_dir: Path
+    blog, build_dir = _build(tmp_path, {"001-hello.en.md": source}, languages=["en"])
+    blog.build_site()
+    assert "Could not count post body words; check raw HTML" in capsys.readouterr().err
+    assert (build_dir / "en" / "hello" / "index.html").is_file()
+
+
 def test_build_creates_index_and_post_pages(tmp_path: Path) -> None:
     blog: builder.BlogBuilder
     build_dir: Path

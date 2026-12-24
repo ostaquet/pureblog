@@ -51,6 +51,14 @@ Each blog post has a description (`excerpt` in the front matter of your post). T
 
 The root page, which redirects visitors to the default language, also has a meta description. Configure one description per language under `languages.meta_descriptions` in `config/config.yml`. The description for the first language in `languages.codes` is used on the root page.
 
+# Writing checks during the build
+
+When you run `make build`, Pureblog checks each post and prints any problems to the console. Each warning names the Markdown file and suggests a fix. Warnings do not stop the build.
+
+- Start the post body with a `#` heading if it uses headings, and move down one level at a time (`#`, then `##`, then `###`). You can jump back to any higher level.
+- Write a `title` of 50–70 characters and an `excerpt` of 110–160 characters in the front matter. An omitted excerpt still triggers a warning, even though Pureblog generates a fallback description.
+- Include at least 50 words in the rendered post body. The front matter does not count.
+
 # Separation between title and URL
 
 Many blogs use the page title as the URL. We think that's a bad idea. Indeed, the page title may contain "stop" words (such as "the", "an", etc.). The URL does not need those "stop" words. The URL should be as short as possible and contain keywords useful for SEO. Furthermore, a change in the page title to fix a typo should not break URLs already referenced on other sites or in search engines.
