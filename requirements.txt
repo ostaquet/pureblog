@@ -3,6 +3,7 @@ pyyaml
 pytest
 types-Markdown
 types-PyYAML
+typing_extensions
 tzdata
 flake8
 mypy

@@ -49,7 +49,7 @@ De paginatitel en -beschrijving worden gedefinieerd in de front matter van het b
 
 Elk blogbericht heeft een beschrijving (`excerpt` in de front matter van je bericht). Deze beschrijving wordt automatisch gegenereerd op basis van de eerste 200 tekens van je bericht als ze niet is gedefinieerd. De beschrijving wordt gebruikt in de meta-tag van je berichtpagina's (`<meta name="description" content="..."/>`).
 
-Ook de rootpagina, die bezoekers doorstuurt naar de standaardtaal, heeft een metabeschrijving. Configureer één beschrijving per taal onder `languages.meta_descriptions` in `config/config.yml`. De beschrijving van de eerste taal in `languages.codes` wordt op de rootpagina gebruikt.
+De startpagina van elke taal gebruikt de bijbehorende metabeschrijving onder `languages.meta_descriptions` in `config/config.yml`. De rootpagina die bezoekers doorstuurt, gebruikt ook de beschrijving van de eerste taal in `languages.codes`. Schrijf 110–160 tekens per beschrijving; bij een kortere of langere beschrijving geeft de build een waarschuwing en gaat de generatie verder.
 
 # Gestructureerde gegevens voor zoekmachines en AI-tools
 

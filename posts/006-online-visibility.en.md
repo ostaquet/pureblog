@@ -49,7 +49,7 @@ The page title and description are defined in the post front matter with the `ti
 
 Each blog post has a description (`excerpt` in the front matter of your post). This description is generated automatically using the first 200 characters of your post if it is not set. The description is used in the meta tag of your post pages (`<meta name="description" content="..."/>`).
 
-The root page, which redirects visitors to the default language, also has a meta description. Configure one description per language under `languages.meta_descriptions` in `config/config.yml`. The description for the first language in `languages.codes` is used on the root page.
+Each language's landing page uses the corresponding description under `languages.meta_descriptions` in `config/config.yml`. The root redirect also uses the description for the first language in `languages.codes`. Write 110–160 characters per description; the build warns about lengths outside this range without stopping.
 
 # Structured data for search engines and AI tools
 

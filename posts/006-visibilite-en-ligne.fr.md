@@ -49,7 +49,7 @@ Le titre et la description de la page sont définis dans l'entête de l'article 
 
 Chaque article de blog possède une description (`excerpt` dans l'entête de votre article). Cette description est générée automatiquement en utilisant les 200 premiers caractères de votre article si elle n'est pas définie. La description est utilisée dans la balise meta de vos pages d'article (`<meta name="description" content="..."/>`).
 
-La page racine, qui redirige les visiteurs vers la langue par défaut, possède également une meta description. Configurez une description par langue sous `languages.meta_descriptions` dans `config/config.yml`. La description de la première langue de `languages.codes` est utilisée sur la page racine.
+La page d’accueil de chaque langue utilise la description correspondante sous `languages.meta_descriptions` dans `config/config.yml`. La page de redirection à la racine reprend la description de la première langue de `languages.codes`. Rédigez entre 110 et 160 caractères par description ; si la longueur est hors de cette plage, un avertissement s’affiche sans interrompre la génération.
 
 # Données structurées pour les moteurs de recherche et les outils d’IA
 

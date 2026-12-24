@@ -1,11 +1,13 @@
-FROM mcr.microsoft.com/playwright/python:v1.60.0-jammy
+ARG PLAYWRIGHT_VERSION=1.60.0
+FROM mcr.microsoft.com/playwright/python:v${PLAYWRIGHT_VERSION}-jammy
+ARG PLAYWRIGHT_VERSION
 
 WORKDIR /app
 
-# Install project runtime dependencies plus pytest-playwright. The base image
-# already ships with Python, pytest, Playwright and all browsers preinstalled.
+# Match the Python package to the browsers bundled in the base image.
 COPY requirements.txt /tmp/requirements.txt
-RUN pip install --no-cache-dir -r /tmp/requirements.txt pytest-playwright requests
+RUN pip install --no-cache-dir -r /tmp/requirements.txt \
+    "playwright==${PLAYWRIGHT_VERSION}" pytest-playwright requests
 
 # Copy the whole repository into the workdir
 COPY . /app

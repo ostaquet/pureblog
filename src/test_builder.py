@@ -88,9 +88,12 @@ def _make_config(
         },
         back_labels={"en": "← Back", "fr": "← Retour", "nl": "← Terug"},
         meta_descriptions={
-            "en": "Test blog in English.",
-            "fr": "Blog de test en français.",
-            "nl": "Testblog in het Nederlands.",
+            "en": "Test blog in English. Read the sample posts to see how Pureblog "
+                  "renders articles, language indexes, and RSS feeds.",
+            "fr": "Blog de test en français. Consultez les exemples pour voir comment "
+                  "Pureblog génère les articles, les pages et les flux RSS.",
+            "nl": "Testblog in het Nederlands. Lees de voorbeeldberichten en ontdek "
+                  "hoe Pureblog artikelen, startpagina's en RSS-feeds maakt.",
         },
         not_found_labels={
             "en": "Page not found",
@@ -498,7 +501,7 @@ def test_build_root_redirect_has_meta_description(tmp_path: Path) -> None:
     blog, build_dir = _build(tmp_path, {"001-hello.en.md": SAMPLE_POST})
     blog.build_site()
     root_html: str = (build_dir / "index.html").read_text()
-    assert '<meta name="description" content="Test blog in English.">' in root_html
+    assert f'<meta name="description" content="{blog.cfg.meta_descriptions["en"]}">' in root_html
 
 
 def test_build_root_redirect_escapes_meta_description(tmp_path: Path) -> None:
@@ -762,7 +765,7 @@ def test_build_post_page_has_meta_description(tmp_path: Path) -> None:
     post_html: str = (build_dir / "en" / "hello" / "index.html").read_text()
     assert '<meta name="description" content="A short test excerpt.">' in post_html
     index_html: str = (build_dir / "en" / "index.html").read_text()
-    assert '<meta name="description" content="Test blog in English.">' in index_html
+    assert f'<meta name="description" content="{blog.cfg.meta_descriptions["en"]}">' in index_html
 
 
 def test_build_language_index_uses_localized_meta_description(tmp_path: Path) -> None:
@@ -773,9 +776,34 @@ def test_build_language_index_uses_localized_meta_description(tmp_path: Path) ->
         {"001-bonjour.fr.md": SAMPLE_POST_FR},
         template_text='<meta name="description" content="$description">$content',
     )
+    blog.cfg.meta_descriptions["fr"] = 'Blog "pur" & <minimaliste> en français.'
     blog.build_site()
     index_html: str = (build_dir / "fr" / "index.html").read_text()
-    assert '<meta name="description" content="Blog de test en français.">' in index_html
+    assert (
+        '<meta name="description" content="Blog &quot;pur&quot; &amp; '
+        '&lt;minimaliste&gt; en français.">'
+    ) in index_html
+
+
+@pytest.mark.parametrize("length", [109, 110, 160, 161])
+def test_build_lints_landing_meta_description_length(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], length: int
+) -> None:
+    blog: builder.BlogBuilder
+    build_dir: Path
+    blog, build_dir = _build(tmp_path, {}, languages=["fr", "en"])
+    blog.cfg.meta_descriptions["fr"] = "  &" + "é" * (length - 1) + "  "
+    blog.build_site()
+
+    warnings: str = capsys.readouterr().err
+    if length in (109, 161):
+        assert warnings.splitlines() == [
+            f"Warning: languages.meta_descriptions.fr: Meta description is {length} "
+            "characters; write a description of 110–160 characters."
+        ]
+    else:
+        assert warnings == ""
+    assert (build_dir / "fr" / "index.html").is_file()
 
 
 def test_build_post_meta_description_fallback(tmp_path: Path) -> None:

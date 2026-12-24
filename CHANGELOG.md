@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Build-time warnings for language landing page meta descriptions outside 110–160 characters. Landing pages use the matching `languages.meta_descriptions` entry and escape it for HTML (_0044-add_meta_for_landing_).
 - Post pages include Schema.org `BlogPosting` JSON-LD with the headline, author, publication date, and an optional `date_modified` date that defaults to the publication date (_0043-improve_ai_reading_).
 - Build-time writing checks warn about skipped Markdown heading levels, titles outside 50–70 characters, excerpts outside 110–160 characters, and post bodies under 50 words (_0042-add_linter_).
 - Footer credit link: the default template now displays a right-aligned `Powered by Pureblog 🤍` link next to the copyright notice (_footer-credit-link_).
@@ -22,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Restored Python 3.10 compatibility for `BlogPosting` generation and matched the Docker end-to-end runner's Playwright package to its bundled browsers (_0044-add_meta_for_landing_).
 - Fixed title-length warnings in the Dutch design and multilingual management guides.
 - Aligned the French and Dutch titles of the online visibility guide with the English title.
 - Aligned the English and Dutch titles of the post-writing guide with the French title.

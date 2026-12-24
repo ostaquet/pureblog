@@ -66,7 +66,7 @@ Unit tests are wrtten with `pytest` framework. The unit tests lives next to the 
 
 `make e2e` runs the end-to-end tests with Playwright (lives in `e2e/`)
 
-1. It builds a Docker image based on the official Playwright Python image.
+1. It builds a Docker image based on the official Playwright Python image. The `PLAYWRIGHT_VERSION` build argument keeps the Python package and the bundled browsers on the same version.
 2. It produces the static test site inside the container.
 3. It serves it on port 8000.
 4. It runs the Playwright test suite defined in `e2e/test_e2e.py` against it.

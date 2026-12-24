@@ -55,8 +55,10 @@ seo:
 # back_labels         : Localized "back to index" link shown at the top of
 #                       each post page. Every language listed in 'codes' must
 #                       have an entry here.
-# meta_descriptions   : Localized SEO description for the root redirect page.
+# meta_descriptions   : Localized SEO description for each language landing page.
+#                       The root redirect reuses the first language's description.
 #                       Every language listed in 'codes' must have an entry here.
+#                       Use 110–160 characters per description to avoid build warnings.
 languages:
   codes:
     - en
@@ -71,9 +73,9 @@ languages:
     fr: "← Retour"
     nl: "← Terug"
   meta_descriptions:
-    en: "Pureblog is a static, minimalist blog engine with the best multilingual content management."
-    fr: "Pureblog est un moteur de blog statique et minimaliste avec la meilleure gestion de contenu multilingue."
-    nl: "Pureblog is een statische, minimalistische blogengine met het beste meertalige contentbeheer."
+    en: "Create a fast, minimalist multilingual blog with Pureblog. Write in Markdown and publish a static site with RSS feeds in every language."
+    fr: "Créez un blog multilingue rapide et minimaliste avec Pureblog. Rédigez en Markdown et publiez un site statique avec un flux RSS par langue."
+    nl: "Maak een snelle, minimalistische meertalige blog met Pureblog. Schrijf in Markdown en publiceer een statische site met een RSS-feed per taal."
   not_found_labels:
     en: "Page not found"
     fr: "Page introuvable"

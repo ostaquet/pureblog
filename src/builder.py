@@ -7,8 +7,9 @@ import re
 import shutil
 from string import Template
 import sys
-from typing import Any, Callable, NotRequired, TypedDict
+from typing import Any, Callable, TypedDict
 
+from typing_extensions import NotRequired
 import yaml
 
 from config import BlogConfig
@@ -240,12 +241,20 @@ class BlogBuilder:
                 f"</article>"
             )
         index_content: str = "\n".join(items)
+        meta_description: str = self.cfg.meta_descriptions[lang]
+        description_length: int = len(meta_description.strip())
+        if not 110 <= description_length <= 160:
+            print(
+                f"Warning: languages.meta_descriptions.{lang}: Meta description is "
+                f"{description_length} characters; write a description of 110–160 characters.",
+                file=sys.stderr,
+            )
         page: str = template.substitute(
             title=self.cfg.site_title,
             site_title_tag="h1",
             lang=lang,
             lang_switcher=switcher,
-            description=self.cfg.meta_descriptions[lang],
+            description=html.escape(meta_description, quote=True),
             content=index_content,
             root="..",
             **self.template_globals(),
