@@ -172,6 +172,7 @@ Het templatebestand bevat parameters die tijdens de bouw van de site worden verv
 - `$description`: de samenvatting van de pagina zoals beschreven in de front matter van een blogbericht (`excerpt`).
 - `$root`: het relatieve pad naar de buildroot vanaf de huidige pagina (bv. `..` voor een hoofdpagina van een taal, `../..` voor een blogberichtpagina). Deze parameter wordt gebruikt als prefix voor URLs zodat de weergave correct verloopt.
 - `$site_title`: de titel van de site zoals gedefinieerd in de configuratie (`general.site_title`).
+- `$site_title_tag`: de HTML-tag voor de sitetitel in de koptekst. Dit is `h1` op de startpagina’s, waar elke berichttitel een link in een `h2` is, en `p` op berichtpagina’s.
 - `$title`: de paginatitel zoals gedefinieerd in de front matter van een blogbericht (`title`).
 - `$lang_switcher`: het blok waarmee de bezoeker op een pagina van taal kan wisselen.
 - `$content`: de inhoud, gerenderd als HTML.

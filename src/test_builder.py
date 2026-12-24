@@ -581,7 +581,7 @@ def test_build_index_article_structure(tmp_path: Path) -> None:
     index_html: str = (build_dir / "en" / "index.html").read_text()
     assert "<article>" in index_html
     assert "<time>" in index_html
-    assert 'href="hello/">' in index_html
+    assert '<h2 class="post-list-title"><a href="hello/">Test Post</a></h2>' in index_html
     assert '<div class="meta">' in index_html
     pos_title: int = index_html.index('href="hello/">')
     pos_date: int = index_html.index("<time>")
@@ -746,15 +746,17 @@ def test_build_header_uses_site_title(tmp_path: Path) -> None:
         tmp_path,
         {"001-hello.en.md": SAMPLE_POST},
         template_text=(
-            "<header><h1>$site_title</h1></header>"
+            "<header><$site_title_tag>$site_title</$site_title_tag></header>"
             "$lang_switcher $title $description $content $root"
         ),
     )
     blog.build_site()
     index_html: str = (build_dir / "en" / "index.html").read_text()
     assert "<header><h1>Olivier's Blog</h1></header>" in index_html
+    assert index_html.count("<h1>") == 1
     post_html: str = (build_dir / "en" / "hello" / "index.html").read_text()
-    assert "<header><h1>Olivier's Blog</h1></header>" in post_html
+    assert "<header><p>Olivier's Blog</p></header>" in post_html
+    assert post_html.count("<h1>") == 1
 
 
 def test_build_footer_uses_author_and_year(tmp_path: Path) -> None:

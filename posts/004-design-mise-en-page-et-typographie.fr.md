@@ -172,6 +172,7 @@ Le fichier de template contient des paramètres qui sont remplacés lors de la c
 - `$description` : le résumé de la page tel qu'il est décrit dans le header d'un blog post (sous `excerpt`).
 - `$root` : le chemin relatif à la racine de construction de la page en cours (exemple : `..` pour une page principale pour une langue, `../..` pour une page de blog post). Ce paramètre est utilisé comme préfixe pour les URLs afin que l'affichage se passe bien.
 - `$site_title` : le titre du site web tel que défini dans la configuration (`general.site_title`).
+- `$site_title_tag` : la balise HTML du titre du site dans l’en-tête. Elle vaut `h1` sur les pages d’accueil, où chaque titre d’article est un lien dans un `h2`, et `p` sur les pages d’article.
 - `$title` : le titre de la page tel que défini dans le header d'un blog post (sous `title`).
 - `$lang_switcher` : le bloc permettant de changer de langue sur une page.
 - `$content` : le contenu rendu en HTML.

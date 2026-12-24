@@ -170,6 +170,7 @@ class BlogBuilder:
             )
             page: str = template.substitute(
                 title=post["title"],
+                site_title_tag="p",
                 lang=lang,
                 lang_switcher=switcher,
                 description=build_post_description(post),
@@ -212,7 +213,7 @@ class BlogBuilder:
             )
             items.append(
                 f"<article>"
-                f'<a href="{post["slug"]}/">{post["title"]}</a>'
+                f'<h2 class="post-list-title"><a href="{post["slug"]}/">{post["title"]}</a></h2>'
                 f'<div class="meta">'
                 f'<time>{post["date"]}</time>'
                 f'<span class="reading-time">{reading_time_str}</span>'
@@ -220,9 +221,10 @@ class BlogBuilder:
                 f"{excerpt_html}"
                 f"</article>"
             )
-        index_content: str = "\n".join([f"<h1>{html.escape(self.cfg.site_title)}</h1>", *items])
+        index_content: str = "\n".join(items)
         page: str = template.substitute(
             title=self.cfg.site_title,
+            site_title_tag="h1",
             lang=lang,
             lang_switcher=switcher,
             description=self.cfg.meta_descriptions[lang],

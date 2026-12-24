@@ -34,6 +34,10 @@ header {
     margin: 0 0 0.4rem 0;
 }
 
+h1.site-title {
+    font-size: 2rem;
+}
+
 header a {
     color: inherit;
     text-decoration: none;
@@ -111,17 +115,21 @@ article time {
     content: " · ";
 }
 
-article > a {
-    display: block;
+h2.post-list-title {
+    margin: 0;
     font-family: system-ui, -apple-system, sans-serif;
     font-size: 1.25rem;
     font-weight: 600;
-    color: #1a1a1a;
-    text-decoration: none;
     line-height: 1.4;
 }
 
-article > a:hover {
+.post-list-title a {
+    display: block;
+    color: #1a1a1a;
+    text-decoration: none;
+}
+
+.post-list-title a:hover {
     color: #2c5282;
 }
 

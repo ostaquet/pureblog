@@ -27,13 +27,15 @@ def test_root_redirects_to_english_index(page: Page) -> None:
 def test_english_index_lists_posts_in_descending_date_order(page: Page) -> None:
     page.goto(f"{BASE_URL}/en/")
     expect(page).to_have_title("Example's Blog")
-    titles: list[str] = page.locator("main article a").all_inner_texts()
+    titles: list[str] = page.locator("main article h2 > a").all_inner_texts()
     assert titles == [
         "Markdown format",
         "Yolo",
         "Hello World",
         "Other post",
     ], titles
+    post_heading = page.get_by_role("heading", name="Hello World", level=2)
+    expect(post_heading.get_by_role("link")).to_have_attribute("href", "hello-world/")
 
 
 def test_post_page_renders_title_and_content(page: Page) -> None:
@@ -187,13 +189,14 @@ def test_post_renders_link_variants(page: Page) -> None:
     page.wait_for_url(f"{BASE_URL}/en/hello-world/")
 
 
-def test_index_has_one_main_heading_and_a_site_banner(page: Page) -> None:
+def test_index_shows_site_title_once_as_the_main_heading(page: Page) -> None:
     page.goto(f"{BASE_URL}/en/")
     expect(page.locator("h1")).to_have_count(1)
-    expect(page.locator("main h1")).to_have_text("Example's Blog")
-    banner_link = page.locator("header .site-title a")
-    expect(banner_link).to_have_text("Example's Blog")
-    expect(banner_link).to_have_attribute("href", "../en/")
+    heading = page.locator("header h1")
+    expect(heading).to_have_text("Example's Blog")
+    expect(heading).to_have_css("font-size", "32px")
+    expect(page.get_by_text("Example's Blog", exact=True)).to_have_count(1)
+    expect(heading.get_by_role("link")).to_have_attribute("href", "../en/")
 
 
 def test_footer_shows_author_and_year(page: Page) -> None:

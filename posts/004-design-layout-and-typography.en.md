@@ -172,6 +172,7 @@ The template file contains parameters that are replaced when the site is built. 
 - `$description`: the page summary as described in the front matter of a blog post (`excerpt`).
 - `$root`: the relative path to the build root from the current page (e.g. `..` for a language home page, `../..` for a blog post page). This parameter is used as a prefix for URLs to ensure rendering works correctly.
 - `$site_title`: the site title as defined in the configuration (`general.site_title`).
+- `$site_title_tag`: the HTML tag for the site title in the header. It is `h1` on language home pages, where each post is listed under a linked `h2` title, and `p` on post pages.
 - `$title`: the page title as defined in the front matter of a blog post (`title`).
 - `$lang_switcher`: the block that lets the visitor switch language on a page.
 - `$content`: the content rendered as HTML.
