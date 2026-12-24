@@ -27,6 +27,8 @@ date: 2026-05-07
 
 For simplicity, Pureblog only uses the date for posts. Since RSS feeds also require time and timezone, those are configured in the configuration file (`publish` section). The default timezone is `Europe/Brussels` (configurable via `publish.default_timezone`) and daylight saving time is handled automatically.
 
+Keep `date` as the original publication date. When you revise a post, you can add `date_modified: 2026-05-20` in the front matter (`YYYY-MM-DD`). Pureblog includes this date in the post’s structured data and uses the publication date if you leave it out.
+
 # Post description
 
 By default, the first 200 characters of the post are used as the description on the home page, in the RSS feed and in the SEO meta tags. If you wish to set the description manually, you can customise it with the `excerpt` tag in the front matter.

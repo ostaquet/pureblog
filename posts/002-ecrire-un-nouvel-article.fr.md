@@ -27,6 +27,8 @@ date: 2026-05-07
 
 Par souci de simplicité, Pureblog utilise uniquement la date pour les articles. Vu que les flux RSS nécessitent également l'heure et le fuseau horaire, ces derniers sont configurés dans le fichier de configuration (section `publish`). Le fuseau horaire par défaut est `Europe/Brussels` (configurable via `publish.default_timezone`) et le passage à l'heure d'été est géré automatiquement.
 
+Conservez la date de publication d’origine dans `date`. Quand vous mettez un article à jour, vous pouvez ajouter `date_modified: 2026-05-20` dans l’en-tête (`AAAA-MM-JJ`). Pureblog inclut cette date dans les données structurées de l’article et utilise la date de publication si vous ne la renseignez pas.
+
 # Description de l'article
 
 Par défaut, les 200 premiers caractères de l'article sont utilisés comme description sur la page d'accueil, dans le flux RSS et dans les balises pour le référencement. Si vous désirez définir manuellement la description, vous pouvez la personnaliser avec le tag `excerpt` dans l'entête.

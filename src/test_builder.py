@@ -1,6 +1,7 @@
 """Unit tests for the static blog builder."""
 
 from datetime import datetime
+import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -182,6 +183,23 @@ Body text.
     assert result["excerpt"] == ""
 
 
+@pytest.mark.parametrize(("value", "message"), [
+    ("2026-02-30", "invalid YAML front matter"),
+    ("'2026-02-30'", "date_modified must be YYYY-MM-DD"),
+    ("'20260120'", "date_modified must be YYYY-MM-DD"),
+    ("null", "date_modified must be YYYY-MM-DD"),
+])
+def test_parse_post_rejects_invalid_modification_date(
+    tmp_path: Path, value: str, message: str
+) -> None:
+    md_file: Path = tmp_path / "001-test-post.en.md"
+    md_file.write_text(SAMPLE_POST.replace(
+        "date: 2026-01-15", f"date: 2026-01-15\ndate_modified: {value}"
+    ))
+    with pytest.raises(ValueError, match=rf"001-test-post\.en\.md: {message}"):
+        builder.parse_post(md_file)
+
+
 # --- estimate_reading_time tests ---
 
 
@@ -288,6 +306,51 @@ def test_load_posts_rejects_unknown_language(tmp_path: Path) -> None:
 
 
 # --- Integration tests ---
+
+
+def test_build_emits_blog_posting_schema_only_on_article_pages(tmp_path: Path) -> None:
+    updated_source: str = SAMPLE_POST_FR.replace(
+        "title: Article de Test", 'title: \'Article à jour "en français"\''
+    ).replace("date: 2026-01-15", "date: 2026-01-15\ndate_modified: 2026-01-20")
+    blog: builder.BlogBuilder
+    build_dir: Path
+    blog, build_dir = _build(
+        tmp_path, {"001-hello.en.md": SAMPLE_POST, "001-bonjour.fr.md": updated_source},
+        languages=["en", "fr"],
+    )
+    blog.build_site()
+    opening_tag: str = '<script type="application/ld+json">'
+    for lang, slug, title, modified in [
+        ("en", "hello", "Test Post", "2026-01-15"),
+        ("fr", "bonjour", 'Article à jour "en français"', "2026-01-20"),
+    ]:
+        article: str = (build_dir / lang / slug / "index.html").read_text(encoding="utf-8")
+        assert article.count(opening_tag) == 1
+        payload: str = article.split(opening_tag, 1)[1].split("</script>", 1)[0]
+        assert json.loads(payload) == {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": title,
+            "author": {"@type": "Person", "name": "Olivier"},
+            "datePublished": "2026-01-15",
+            "dateModified": modified,
+        }
+        assert opening_tag not in (build_dir / lang / "index.html").read_text()
+    assert opening_tag not in (build_dir / "index.html").read_text()
+    assert opening_tag not in (build_dir / "404.html").read_text()
+
+
+def test_blog_posting_schema_escapes_script_end_tag(tmp_path: Path) -> None:
+    blog: builder.BlogBuilder
+    blog, _ = _build(tmp_path, {})
+    post: builder.Post = {
+        "title": "Using </sCrIpT> in HTML", "date": "2026-01-15", "excerpt": "",
+        "reading_time": 1, "post_id": "001", "slug": "html", "lang": "en", "html": "",
+    }
+    script: str = blog.render_post_schema(post)
+    assert script.lower().count("</script>") == 1
+    payload: str = script.removeprefix('<script type="application/ld+json">')
+    assert json.loads(payload.removesuffix("</script>"))["headline"] == post["title"]
 
 
 def test_build_warns_about_post_content_without_blocking(

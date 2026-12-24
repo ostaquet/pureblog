@@ -1,12 +1,13 @@
-from datetime import datetime
+from datetime import date, datetime
 import html
+import json
 import math
 from pathlib import Path
 import re
 import shutil
 from string import Template
 import sys
-from typing import Any, Callable, TypedDict
+from typing import Any, Callable, NotRequired, TypedDict
 
 import yaml
 
@@ -18,6 +19,7 @@ from post_linter import warn_post_content
 class Post(TypedDict):
     title: str
     date: str
+    date_modified: NotRequired[str]
     excerpt: str
     reading_time: int
     post_id: str
@@ -142,6 +144,20 @@ class BlogBuilder:
         )
         (lang_dir / "feed.xml").write_text(feed, encoding="utf-8")
 
+    def render_post_schema(self, post: Post) -> str:
+        """Serialize BlogPosting data for embedding in the article HTML."""
+        schema: dict[str, str | dict[str, str]] = {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": post["title"],
+            "author": {"@type": "Person", "name": self.cfg.author},
+            "datePublished": post["date"],
+            "dateModified": post.get("date_modified", post["date"]),
+        }
+        # The HTML parser must not interpret a literal closing script tag in a value.
+        payload: str = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
+        return f'<script type="application/ld+json">{payload}</script>'
+
     def build_post_pages(
         self,
         lang: str,
@@ -185,6 +201,7 @@ class BlogBuilder:
                     f"</div>"
                     f"{rewrite_post_html_for_page(post['html'], '../..', self.cfg.posts_dir.name)}"
                     f"</article>"
+                    f"{self.render_post_schema(post)}"
                 ),
                 root="../..",
                 **self.template_globals(),
@@ -593,7 +610,10 @@ def parse_post(filepath: Path, *, lint: bool = False) -> Post:
     parts: list[str] = raw.split("---", 2)
     frontmatter: str = parts[1]
     body: str = parts[2]
-    metadata: dict[str, Any] = yaml.safe_load(frontmatter)
+    try:
+        metadata: dict[str, Any] = yaml.safe_load(frontmatter)
+    except ValueError as exc:
+        raise ValueError(f"{filepath.name}: invalid YAML front matter: {exc}") from exc
     title: str = metadata["title"]
     excerpt: str = metadata.get("excerpt", "")
     heading_levels: list[int] | None = [] if lint else None
@@ -604,7 +624,7 @@ def parse_post(filepath: Path, *, lint: bool = False) -> Post:
     slug: str
     lang: str
     post_id, slug, lang = split_stem(filepath.stem)
-    return {
+    post: Post = {
         "title": title,
         "date": str(metadata["date"]),
         "excerpt": excerpt,
@@ -614,6 +634,15 @@ def parse_post(filepath: Path, *, lint: bool = False) -> Post:
         "lang": lang,
         "html": content,
     }
+    if "date_modified" in metadata:
+        modified: str = str(metadata["date_modified"])
+        try:
+            if date.fromisoformat(modified).isoformat() != modified:
+                raise ValueError
+        except ValueError as exc:
+            raise ValueError(f"{filepath.name}: date_modified must be YYYY-MM-DD") from exc
+        post["date_modified"] = modified
+    return post
 
 
 def estimate_reading_time(text: str) -> int:

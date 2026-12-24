@@ -51,6 +51,12 @@ Elk blogbericht heeft een beschrijving (`excerpt` in de front matter van je beri
 
 Ook de rootpagina, die bezoekers doorstuurt naar de standaardtaal, heeft een metabeschrijving. Configureer één beschrijving per taal onder `languages.meta_descriptions` in `config/config.yml`. De beschrijving van de eerste taal in `languages.codes` wordt op de rootpagina gebruikt.
 
+# Gestructureerde gegevens voor zoekmachines en AI-tools
+
+Pureblog voegt automatisch [Schema.org-gegevens van het type `BlogPosting`](https://schema.org/BlogPosting) toe aan elke berichtpagina in JSON-LD-formaat. Zo kunnen zoekmachines en AI-tools de titel (`headline`), auteur (`author`), publicatiedatum (`datePublished`) en laatste wijzigingsdatum (`dateModified`) herkennen.
+
+De titel en publicatiedatum komen uit `title` en `date` in de front matter van het bericht. De auteur wordt ingesteld via `general.author` in `config/config.yml`. Als je een bericht bijwerkt, voeg je `date_modified` toe aan de front matter of pas je de bestaande waarde aan (bijvoorbeeld `date_modified: 2026-05-15`). Gebruik het formaat `YYYY-MM-DD`. Laat je dit veld weg, dan gebruikt Pureblog de publicatiedatum voor beide datums in de gestructureerde gegevens.
+
 # Schrijfcontroles tijdens de build
 
 Met `make build` controleert Pureblog elk bericht en meldt het eventuele problemen in de console. Elke waarschuwing noemt het Markdown-bestand en stelt een oplossing voor. Waarschuwingen stoppen de build niet.

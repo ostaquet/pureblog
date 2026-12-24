@@ -27,6 +27,8 @@ date: 2026-05-07
 
 Voor de eenvoud gebruikt Pureblog enkel de datum voor berichten. Aangezien RSS-feeds ook tijd en tijdzone vereisen, worden die geconfigureerd in het configuratiebestand (sectie `publish`). De standaardtijdzone is `Europe/Brussels` (configureerbaar via `publish.default_timezone`) en de zomertijd wordt automatisch beheerd.
 
+Laat de oorspronkelijke publicatiedatum in `date` staan. Als je een bericht bijwerkt, kun je `date_modified: 2026-05-20` toevoegen aan de front matter (`JJJJ-MM-DD`). Pureblog neemt die datum op in de gestructureerde gegevens van het bericht en gebruikt de publicatiedatum als je het veld weglaat.
+
 # Berichtbeschrijving
 
 Standaard worden de eerste 200 tekens van het bericht gebruikt als beschrijving op de startpagina, in de RSS-feed en in de SEO-metatags. Wil je de beschrijving handmatig instellen, dan kun je deze aanpassen met de `excerpt`-tag in de front matter.

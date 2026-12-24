@@ -51,6 +51,12 @@ Each blog post has a description (`excerpt` in the front matter of your post). T
 
 The root page, which redirects visitors to the default language, also has a meta description. Configure one description per language under `languages.meta_descriptions` in `config/config.yml`. The description for the first language in `languages.codes` is used on the root page.
 
+# Structured data for search engines and AI tools
+
+Pureblog automatically adds [Schema.org `BlogPosting`](https://schema.org/BlogPosting) structured data to every post page in JSON-LD format. It gives search engines and AI tools a machine-readable way to identify the headline (`headline`), author (`author`), publication date (`datePublished`), and last update (`dateModified`).
+
+The headline and publication date come from the post's `title` and `date` in the front matter. The author comes from `general.author` in `config/config.yml`. When you update a post, add or update `date_modified` in its front matter (for example, `date_modified: 2026-05-15`). Use the `YYYY-MM-DD` format. If you omit it, Pureblog uses the publication date for both dates in the structured data.
+
 # Writing checks during the build
 
 When you run `make build`, Pureblog checks each post and prints any problems to the console. Each warning names the Markdown file and suggests a fix. Warnings do not stop the build.

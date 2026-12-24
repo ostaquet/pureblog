@@ -51,6 +51,12 @@ Chaque article de blog possède une description (`excerpt` dans l'entête de vot
 
 La page racine, qui redirige les visiteurs vers la langue par défaut, possède également une meta description. Configurez une description par langue sous `languages.meta_descriptions` dans `config/config.yml`. La description de la première langue de `languages.codes` est utilisée sur la page racine.
 
+# Données structurées pour les moteurs de recherche et les outils d’IA
+
+Pureblog ajoute automatiquement à chaque page d’article des données structurées [Schema.org de type `BlogPosting`](https://schema.org/BlogPosting) au format JSON-LD. Les moteurs de recherche et les outils d’IA peuvent ainsi identifier le titre (`headline`), l’auteur (`author`), la date de publication (`datePublished`) et la date de dernière mise à jour (`dateModified`).
+
+Le titre et la date de publication viennent des champs `title` et `date` de l’en-tête de l’article. L’auteur est défini dans `config/config.yml` par `general.author`. Lorsque vous mettez à jour un article, ajoutez ou modifiez le champ `date_modified` dans son en-tête (par exemple, `date_modified: 2026-05-15`). Utilisez le format `YYYY-MM-DD`. Si ce champ est absent, Pureblog utilise la date de publication pour les deux dates dans les données structurées.
+
 # Vérifications de rédaction lors de la génération
 
 Lorsque vous lancez `make build`, Pureblog vérifie chaque article et signale les problèmes dans la console. Chaque avertissement indique le fichier Markdown et propose une correction. Les avertissements ne bloquent pas la génération du site.

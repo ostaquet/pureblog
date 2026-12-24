@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Post pages include Schema.org `BlogPosting` JSON-LD with the headline, author, publication date, and an optional `date_modified` date that defaults to the publication date (_0043-improve_ai_reading_).
 - Build-time writing checks warn about skipped Markdown heading levels, titles outside 50–70 characters, excerpts outside 110–160 characters, and post bodies under 50 words (_0042-add_linter_).
 - Footer credit link: the default template now displays a right-aligned `Powered by Pureblog 🤍` link next to the copyright notice (_footer-credit-link_).
 - Localized root-page SEO meta descriptions configured under `languages.meta_descriptions`; the description for the default language is included in the root redirect (_0040-add_meta_on_root_).
