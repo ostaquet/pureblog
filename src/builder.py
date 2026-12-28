@@ -52,7 +52,9 @@ class BlogBuilder:
 
     def build_site(self) -> None:
         self.prepare_build_dir()
-        template: Template = Template(self.cfg.template_file.read_text(encoding="utf-8"))
+        template: Template = Template(
+            self.cfg.template_file.read_text(encoding="utf-8")
+        )
         posts: list[Post] = self.load_posts()
         translations: dict[str, dict[str, Post]] = group_translations(posts)
         warn_missing_translations(translations, self.cfg.languages)
@@ -154,28 +156,32 @@ class BlogBuilder:
 
     def render_post_schema(self, post: Post) -> str:
         """Serialize BlogPosting data for embedding in the article HTML."""
-        return render_json_ld({
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": post["title"],
-            "author": {"@type": "Person", "name": self.cfg.author},
-            "datePublished": post["date"],
-            "dateModified": post.get("date_modified", post["date"]),
-        })
+        return render_json_ld(
+            {
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
+                "headline": post["title"],
+                "author": {"@type": "Person", "name": self.cfg.author},
+                "datePublished": post["date"],
+                "dateModified": post.get("date_modified", post["date"]),
+            }
+        )
 
     def render_organization_schema(self) -> str:
         """Render the site's organization identity when configured."""
         organization: OrganizationConfig | None = self.cfg.organization
         if organization is None:
             return ""
-        return render_json_ld({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": organization.name,
-            "url": self.cfg.site_url,
-            "logo": organization.logo,
-            "sameAs": organization.same_as,
-        })
+        return render_json_ld(
+            {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": organization.name,
+                "url": self.cfg.site_url,
+                "logo": organization.logo,
+                "sameAs": organization.same_as,
+            }
+        )
 
     def render_open_graph(
         self, title: str, description: str, path: str, page_type: str = "website"
@@ -188,7 +194,9 @@ class BlogBuilder:
             "og:url": f"{self.cfg.site_url}/{quote(path)}",
             "og:site_name": self.cfg.site_title,
         }
-        image: str | None = self.cfg.open_graph_image or self.cfg.open_graph_fallback_image
+        image: str | None = (
+            self.cfg.open_graph_image or self.cfg.open_graph_fallback_image
+        )
         if image is not None:
             properties["og:image"] = image
         return "\n    ".join(
@@ -200,7 +208,7 @@ class BlogBuilder:
         """Render the metadata used when a page is shared on X."""
         image: str | None = self.cfg.open_graph_image
         fields: dict[str, str] = {
-            "twitter:card": "summary_large_image" if image is not None else "summary",
+            "twitter:card": "summary",
             "twitter:title": title,
             "twitter:description": description,
         }
@@ -241,17 +249,19 @@ class BlogBuilder:
             post_dir.mkdir(parents=True)
             sibling_posts: dict[str, Post] = translations.get(post_id, {})
 
-            def resolve(other_lang: str, sp: dict[str, Post] = sibling_posts) -> tuple[str, bool]:
+            def resolve(
+                other_lang: str, sp: dict[str, Post] = sibling_posts
+            ) -> tuple[str, bool]:
                 if other_lang in sp:
                     return (f"../../{other_lang}/{sp[other_lang]['slug']}/", True)
                 return ("./", False)
 
             switcher: str = render_lang_switcher(lang, available_langs, resolve)
             back_label: str = self.cfg.back_labels[lang]
-            reading_time_str: str = self.format_reading_time(
-                post["reading_time"], lang
+            reading_time_str: str = self.format_reading_time(post["reading_time"], lang)
+            description: str = post["excerpt"] or html.unescape(
+                build_post_description(post)
             )
-            description: str = post["excerpt"] or html.unescape(build_post_description(post))
             page: str = template.substitute(
                 title=post["title"],
                 site_title_tag="p",
@@ -265,9 +275,9 @@ class BlogBuilder:
                 content=(
                     f'<a href="../" class="back-link">{back_label}</a>'
                     f"<article>"
-                    f'<h1>{post["title"]}</h1>'
+                    f"<h1>{post['title']}</h1>"
                     f'<div class="meta">'
-                    f'{self.render_post_dates(post)}'
+                    f"{self.render_post_dates(post)}"
                     f'<span class="reading-time">{reading_time_str}</span>'
                     f"</div>"
                     f"{rewrite_post_html_for_page(post['html'], '../..', self.cfg.posts_dir.name)}"
@@ -297,14 +307,12 @@ class BlogBuilder:
         for post in lang_posts:
             description: str = build_post_description(post)
             excerpt_html: str = f'<p class="excerpt">{description}</p>'
-            reading_time_str: str = self.format_reading_time(
-                post["reading_time"], lang
-            )
+            reading_time_str: str = self.format_reading_time(post["reading_time"], lang)
             items.append(
                 f"<article>"
                 f'<h2 class="post-list-title"><a href="{post["slug"]}/">{post["title"]}</a></h2>'
                 f'<div class="meta">'
-                f'<time>{post["date"]}</time>'
+                f"<time>{post['date']}</time>"
                 f'<span class="reading-time">{reading_time_str}</span>'
                 f"</div>"
                 f"{excerpt_html}"
@@ -325,8 +333,12 @@ class BlogBuilder:
             lang=lang,
             lang_switcher=switcher,
             description=html.escape(meta_description, quote=True),
-            open_graph=self.render_open_graph(self.cfg.site_title, meta_description, f"{lang}/"),
-            twitter_card=self.render_twitter_card(self.cfg.site_title, meta_description),
+            open_graph=self.render_open_graph(
+                self.cfg.site_title, meta_description, f"{lang}/"
+            ),
+            twitter_card=self.render_twitter_card(
+                self.cfg.site_title, meta_description
+            ),
             content=index_content + self.render_organization_schema(),
             root="..",
             **self.template_globals(),
@@ -369,8 +381,7 @@ class BlogBuilder:
         for post in posts:
             post_loc: str = f"{self.cfg.site_url}/{post['lang']}/{post['slug']}/"
             entries.append(
-                f"<url><loc>{post_loc}</loc>"
-                f"<lastmod>{post['date']}</lastmod></url>"
+                f"<url><loc>{post_loc}</loc><lastmod>{post['date']}</lastmod></url>"
             )
 
         sitemap: str = (
@@ -404,7 +415,7 @@ class BlogBuilder:
             for src in extract_relative_image_sources(post["html"]):
                 if not src.startswith(prefix):
                     continue
-                relative: str = src[len(prefix):]
+                relative: str = src[len(prefix) :]
                 target: Path = self.cfg.assets_dir / relative
                 if target.is_file():
                     continue
@@ -454,14 +465,13 @@ class BlogBuilder:
             lambda lang: (f"{self.cfg.site_url}/{lang}/", True),
         )
         content: str = (
-            f"<h1>{not_found_label}</h1>"
-            f'<p><a href="{home_url}">{home_label}</a></p>'
+            f'<h1>{not_found_label}</h1><p><a href="{home_url}">{home_label}</a></p>'
         )
         page: str = (
             f'<!DOCTYPE html>\n<html lang="{default_lang}">\n<head>\n'
             '<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            f'<title>404 \u2013 {not_found_label}</title>\n'
+            f"<title>404 \u2013 {not_found_label}</title>\n"
             '<meta name="description" content="">\n'
             f'<link rel="icon" type="image/svg+xml" href="{favicon_url}">\n'
             f"<style>\n{css}</style>\n"
@@ -507,12 +517,12 @@ class BlogBuilder:
         twitter_card: str = self.render_twitter_card(self.cfg.site_title, description)
         redirect_html: str = (
             f'<!DOCTYPE html>\n<html lang="{default_lang}" prefix="og: https://ogp.me/ns#">'
-            '\n<head>\n'
+            "\n<head>\n"
             '<meta charset="utf-8">\n'
             f'<meta http-equiv="refresh" content="0;url={default_lang}/">\n'
             f'<meta name="description" content="{html.escape(description, quote=True)}">\n'
-            f'{open_graph}\n'
-            f'{twitter_card}\n'
+            f"{open_graph}\n"
+            f"{twitter_card}\n"
             f'<link rel="icon" type="image/svg+xml" href="{favicon_url}">\n'
             f'<link rel="alternate" type="application/rss+xml"'
             f' title="{title_escaped}" href="{feed_url}">\n'
@@ -571,9 +581,7 @@ def rewrite_relative_image_sources(html_text: str, root: str) -> str:
 def _internal_post_link_re(posts_dir_name: str) -> re.Pattern[str]:
     """Compile a regex matching ``<a href="{posts_dir}/{stem}.md">`` openings."""
     return re.compile(
-        r'(<a\b[^>]*?\bhref=")'
-        + re.escape(posts_dir_name)
-        + r'/([^"]+)\.md(")',
+        r'(<a\b[^>]*?\bhref=")' + re.escape(posts_dir_name) + r'/([^"]+)\.md(")',
         flags=re.IGNORECASE,
     )
 
@@ -594,9 +602,7 @@ def rewrite_new_tab_links(html_text: str) -> str:
     )
 
 
-def rewrite_internal_post_links(
-    html_text: str, root: str, posts_dir_name: str
-) -> str:
+def rewrite_internal_post_links(html_text: str, root: str, posts_dir_name: str) -> str:
     """Rewrite ``href="{posts_dir}/{stem}.md"`` links to the built page URL.
 
     Each stem is parsed via :func:`split_stem`; the resulting URL is
@@ -611,32 +617,26 @@ def rewrite_internal_post_links(
             _, slug, lang = split_stem(stem)
         except ValueError:
             return match.group(0)
-        return f'{match.group(1)}{root}/{lang}/{slug}/{match.group(3)}'
+        return f"{match.group(1)}{root}/{lang}/{slug}/{match.group(3)}"
 
     return pattern.sub(replace, html_text)
 
 
-def transform_post_links(
-    html_text: str, root: str, posts_dir_name: str
-) -> str:
+def transform_post_links(html_text: str, root: str, posts_dir_name: str) -> str:
     """Apply all post-link rewrites: new-tab markers and internal post links."""
     html_text = rewrite_new_tab_links(html_text)
     html_text = rewrite_internal_post_links(html_text, root, posts_dir_name)
     return html_text
 
 
-def rewrite_post_html_for_page(
-    html_text: str, root: str, posts_dir_name: str
-) -> str:
+def rewrite_post_html_for_page(html_text: str, root: str, posts_dir_name: str) -> str:
     """Apply image-source and link rewrites needed to render ``html_text``."""
     html_text = rewrite_relative_image_sources(html_text, root)
     html_text = transform_post_links(html_text, root, posts_dir_name)
     return html_text
 
 
-def extract_internal_post_link_stems(
-    html_text: str, posts_dir_name: str
-) -> list[str]:
+def extract_internal_post_link_stems(html_text: str, posts_dir_name: str) -> list[str]:
     """Return all stems referenced via ``href="{posts_dir}/{stem}.md"``."""
     pattern: re.Pattern[str] = _internal_post_link_re(posts_dir_name)
     return [match.group(2) for match in pattern.finditer(html_text)]
@@ -674,9 +674,7 @@ def render_lang_switcher(
         if is_translated:
             items.append(f'<a href="{href}">{lang}</a>')
         else:
-            items.append(
-                f'<a href="{href}" class="missing-translation">{lang}</a>'
-            )
+            items.append(f'<a href="{href}" class="missing-translation">{lang}</a>')
     return '<nav class="lang-switcher">' + " | ".join(items) + "</nav>"
 
 
@@ -727,7 +725,9 @@ def parse_post(filepath: Path, *, lint: bool = False) -> Post:
             if date.fromisoformat(modified).isoformat() != modified:
                 raise ValueError
         except ValueError as exc:
-            raise ValueError(f"{filepath.name}: date_modified must be YYYY-MM-DD") from exc
+            raise ValueError(
+                f"{filepath.name}: date_modified must be YYYY-MM-DD"
+            ) from exc
         post["date_modified"] = modified
     return post
 
