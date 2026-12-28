@@ -58,6 +58,8 @@ Pureblog ajoute des balises [Open Graph](https://ogp.me/) aux articles et aux pa
 
 Renseignez `general.site_url` avec l’URL de base HTTP(S) absolue de votre blog en ligne. Pour utiliser la même image d’aperçu sur tout le site, indiquez dans `seo.open_graph_image` l’URL HTTP(S) absolue d’une image PNG ou JPEG accessible publiquement, par exemple `https://www.example.com/assets/img/social-preview.png`. Si vous omettez ce paramètre, Pureblog n’ajoute pas de balise d’image.
 
+Pureblog ajoute aussi des balises de carte X (Twitter) qui reprennent le même titre, la même description et la même image. Si `seo.open_graph_image` est renseigné, Pureblog demande une carte avec une grande image ; sinon, une carte de résumé standard.
+
 # Données structurées pour les moteurs de recherche et les outils d’IA
 
 Pureblog ajoute automatiquement à chaque page d’article des données structurées [Schema.org de type `BlogPosting`](https://schema.org/BlogPosting) au format JSON-LD. Les moteurs de recherche et les outils d’IA peuvent ainsi identifier le titre (`headline`), l’auteur (`author`), la date de publication (`datePublished`) et la date de dernière mise à jour (`dateModified`).

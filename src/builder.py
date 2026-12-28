@@ -195,6 +195,21 @@ class BlogBuilder:
             for name, value in properties.items()
         )
 
+    def render_twitter_card(self, title: str, description: str) -> str:
+        """Render the metadata used when a page is shared on X."""
+        image: str | None = self.cfg.open_graph_image
+        fields: dict[str, str] = {
+            "twitter:card": "summary_large_image" if image is not None else "summary",
+            "twitter:title": title,
+            "twitter:description": description,
+        }
+        if image is not None:
+            fields["twitter:image"] = image
+        return "\n    ".join(
+            f'<meta name="{name}" content="{html.escape(value, quote=True)}">'
+            for name, value in fields.items()
+        )
+
     def render_post_dates(self, post: Post) -> str:
         """Show publication and, when supplied, the last edition date."""
         published: str = html.escape(post["date"])
@@ -245,6 +260,7 @@ class BlogBuilder:
                 open_graph=self.render_open_graph(
                     post["title"], description, f"{lang}/{slug}/", "article"
                 ),
+                twitter_card=self.render_twitter_card(post["title"], description),
                 content=(
                     f'<a href="../" class="back-link">{back_label}</a>'
                     f"<article>"
@@ -309,6 +325,7 @@ class BlogBuilder:
             lang_switcher=switcher,
             description=html.escape(meta_description, quote=True),
             open_graph=self.render_open_graph(self.cfg.site_title, meta_description, f"{lang}/"),
+            twitter_card=self.render_twitter_card(self.cfg.site_title, meta_description),
             content=index_content + self.render_organization_schema(),
             root="..",
             **self.template_globals(),
@@ -486,6 +503,7 @@ class BlogBuilder:
         open_graph: str = self.render_open_graph(
             self.cfg.site_title, description, f"{default_lang}/"
         )
+        twitter_card: str = self.render_twitter_card(self.cfg.site_title, description)
         redirect_html: str = (
             f'<!DOCTYPE html>\n<html lang="{default_lang}" prefix="og: https://ogp.me/ns#">'
             '\n<head>\n'
@@ -493,6 +511,7 @@ class BlogBuilder:
             f'<meta http-equiv="refresh" content="0;url={default_lang}/">\n'
             f'<meta name="description" content="{html.escape(description, quote=True)}">\n'
             f'{open_graph}\n'
+            f'{twitter_card}\n'
             f'<link rel="icon" type="image/svg+xml" href="{favicon_url}">\n'
             f'<link rel="alternate" type="application/rss+xml"'
             f' title="{title_escaped}" href="{feed_url}">\n'

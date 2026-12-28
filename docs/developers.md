@@ -38,10 +38,11 @@ The agent will follow the workflow of the tasks and iterate to provide code with
 
 ## Page templates
 
-Put `$open_graph` in the `<head>` of a custom page template to insert the
-generated social preview tags. The default template declares the Open Graph
-namespace with `prefix="og: https://ogp.me/ns#"` on `<html>`. Custom templates
-without the placeholder still build; the root redirect generates its own head.
+Put `$open_graph` and `$twitter_card` in the `<head>` of a custom page template
+to insert Open Graph and X (Twitter) Card tags. The default template declares
+the Open Graph namespace with `prefix="og: https://ogp.me/ns#"` on `<html>`.
+Custom templates without these placeholders still build; the root redirect
+generates its own head.
 
 ## Tests and quality
 

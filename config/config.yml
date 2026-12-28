@@ -43,7 +43,8 @@ general:
 # organization : Optional Schema.org identity for the homepage. Its URL is
 #                general.site_url. Use an absolute logo URL and a non-empty
 #                list (same_as) of official profile URLs.
-# open_graph_image : Optional absolute HTTP(S) URL of a public social preview image.
+# open_graph_image : Optional absolute HTTP(S) URL of a public image for Open Graph
+#                    and X (Twitter) previews.
 seo:
   robots_file: "seo/robots.txt"
   open_graph_image: "https://www.pureblog.dev/assets/img/social-preview.png"
@@ -118,7 +119,8 @@ publish:
 # Theme
 # -----------------------------------------------------------------------------
 # template_file : Filename of the page template. Uses $-style placeholders:
-#                 $title, $lang, $lang_switcher, $description, $open_graph, $content,
+#                 $title, $lang, $lang_switcher, $description, $open_graph,
+#                 $twitter_card, $content,
 #                 $root, $site_title, $author, $year.
 # style_file    : Filename of the CSS stylesheet. Copied
 #                 verbatim into the build directory as '/style.css'.

@@ -562,7 +562,7 @@ def test_build_root_redirect_escapes_meta_description(tmp_path: Path) -> None:
     assert 'content="A blog about &quot;pure&quot; content.' in root_html
 
 
-def test_build_open_graph_for_post_and_homepages(tmp_path: Path) -> None:
+def test_build_social_previews_for_post_and_homepages(tmp_path: Path) -> None:
     sample: str = SAMPLE_POST_FR.replace("title: Article de Test", "title: 'Café & \"thé\"'")
     sample = sample.replace("Un court extrait de test.", "Du café & du thé.")
     template: Path = Path(__file__).resolve().parents[1] / "theme" / "template.html"
@@ -584,26 +584,43 @@ def test_build_open_graph_for_post_and_homepages(tmp_path: Path) -> None:
         '<meta property="og:image" content="https://cdn.example/social.png?w=1200&amp;h=630">'
     )
     assert image_tag in post
+    card_tag: str = '<meta name="twitter:card" content="summary_large_image">'
+    twitter_image_tag: str = (
+        '<meta name="twitter:image" content="https://cdn.example/social.png?w=1200&amp;h=630">'
+    )
+    assert card_tag in post
+    assert '<meta name="twitter:title" content="Café &amp; &quot;thé&quot;">' in post
+    assert '<meta name="twitter:description" content="Du café &amp; du thé.">' in post
+    assert twitter_image_tag in post
+    homepage_description: str = "Blog &quot;pur&quot; &amp; &lt;minimaliste&gt; en français."
     for path in ("index.html", "fr/index.html"):
         homepage: str = (cfg.build_dir / path).read_text().split("</head>")[0]
         assert '<meta property="og:title" content="Olivier&#x27;s Blog">' in homepage
-        assert ('<meta property="og:description" content="Blog &quot;pur&quot; &amp; '
-                '&lt;minimaliste&gt; en français.">') in homepage
+        assert f'<meta property="og:description" content="{homepage_description}">' in homepage
         assert '<meta property="og:type" content="website">' in homepage
         assert f'<meta property="og:url" content="{SITE_URL}/blog/fr/">' in homepage
         assert image_tag in homepage
+        assert card_tag in homepage
+        assert '<meta name="twitter:title" content="Olivier&#x27;s Blog">' in homepage
+        assert f'<meta name="twitter:description" content="{homepage_description}">' in homepage
+        assert twitter_image_tag in homepage
 
 
-def test_build_open_graph_without_image_uses_fallback_description(tmp_path: Path) -> None:
+def test_build_social_previews_without_image_use_fallback_description(tmp_path: Path) -> None:
     sample: str = SAMPLE_POST.replace("excerpt: A short test excerpt.\n", "")
     sample = sample.replace("This is a **test** post.", "**Tea** & coffee.")
     blog: builder.BlogBuilder
     output: Path
-    blog, output = _build(tmp_path, {"001-hello.en.md": sample}, template_text="$open_graph")
+    blog, output = _build(
+        tmp_path, {"001-hello.en.md": sample}, template_text="$open_graph\n$twitter_card"
+    )
     blog.build_site()
     post: str = (output / "en" / "hello" / "index.html").read_text()
     assert '<meta property="og:description" content="Tea &amp; coffee.">' in post
     assert 'property="og:image"' not in post
+    assert '<meta name="twitter:card" content="summary">' in post
+    assert '<meta name="twitter:description" content="Tea &amp; coffee.">' in post
+    assert 'name="twitter:image"' not in post
 
 
 def test_build_root_redirect_rss_uses_default_language(tmp_path: Path) -> None:

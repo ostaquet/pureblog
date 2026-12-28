@@ -58,6 +58,8 @@ Pureblog adds [Open Graph](https://ogp.me/) tags to posts and homepages so socia
 
 Set `general.site_url` to the absolute HTTP(S) base URL of your deployed blog. To use the same preview image across the site, set `seo.open_graph_image` to the absolute HTTP(S) URL of a public PNG or JPEG, such as `https://www.example.com/assets/img/social-preview.png`. If you omit the setting, Pureblog leaves the image tag out.
 
+Pureblog also adds X (Twitter) Card tags using the same title, description, and image. It requests a large-image card when `seo.open_graph_image` is set and a standard summary card otherwise.
+
 # Structured data for search engines and AI tools
 
 Pureblog automatically adds [Schema.org `BlogPosting`](https://schema.org/BlogPosting) structured data to every post page in JSON-LD format. It gives search engines and AI tools a machine-readable way to identify the headline (`headline`), author (`author`), publication date (`datePublished`), and last update (`dateModified`).
