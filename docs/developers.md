@@ -110,6 +110,12 @@ Follow the instructions in Firebase console to setup a custom domain name and do
 
 Firebase Hosting returns a permanent rewrite from `/` to `/en/` before serving any static HTML. If you change the first language in `languages.codes`, update the rewrite destination in `firebase.json` to match. The generated root HTML redirect is still used by static hosts without this rule.
 
+## Analytics
+
+Pureblog is using [GoatCounter](https://www.goatcounter.com/) to measure the traffic. GoatCounter is an open source web analytics platform available as a free donation-supported hosted service or self-hosted app. It aims to offer easy to use and meaningful privacy-friendly web analytics as an alternative to Google Analytics or Matomo.
+
+The analytics are available on https://pureblog-dev.goatcounter.com/.
+
 ## FAQ
 
 ### Why unit tests lives next to the code in `src/`?

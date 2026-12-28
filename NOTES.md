@@ -37,6 +37,7 @@ B values is used to modify the effect of time on the score. A lower B causes pos
 ## URLs
 
 - https://www.pureblog.dev is the homepage of the Open Source project.
+- https://pureblog-dev.goatcounter.com/ is the analytics page.
 
 ## Future plans
 
