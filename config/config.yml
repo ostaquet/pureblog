@@ -47,7 +47,6 @@ general:
 #                    and X (Twitter) previews.
 seo:
   robots_file: "seo/robots.txt"
-  open_graph_image: "https://www.pureblog.dev/assets/img/social-preview.png"
   organization:
     name: "Pureblog"
     logo: "https://www.pureblog.dev/favicon.svg"
