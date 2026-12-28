@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+## [1.2.0]
+
 ### Added
 
 - X (Twitter) Cards for posts, language homepages, and the root redirect. Cards reuse the page title, description, and optional `seo.open_graph_image` (_0048-twitter_card_).
@@ -25,9 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Firebase Hosting redirects `/` to `/en/` with an HTTP 301. The generated HTML redirect remains available for other hosts.
 - The Pureblog website sets `og:image` to a transparent 1×1 PNG via `seo.open_graph_fallback_image` and keeps X (Twitter) summary cards without an image (_0047-open_graph_, _0048-twitter_card_).
-
-### Performance
-
+- Page titles are the only `h1` on generated content pages. On language home pages, the blog name appears once as a larger `h1`, and each post title is a linked `h2`. On post pages, the site banner uses regular text and Markdown body headings start at `h2` for `#` and stop at `h6` (_0041-html_tags_management_).
+- The title is a link to the current language and not to the default language.
 - Google Fonts loading is no longer render-blocking: the Lora stylesheet is preloaded and applied asynchronously, with a `noscript` fallback (_0039-speedup_load_).
 
 ### Fixed
@@ -39,15 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated the English, French, and Dutch documentation titles, excerpts, and contribution guides to clear the build-time writing warnings (_0042-add_linter_).
 - Favicon now displays correctly in feed readers such as Inoreader: the `<link rel="icon">` tag uses an absolute URL derived from `general.site_url` and is also present in the root redirect `index.html` (previously only relative references on language pages) (_0038-favicon-in-inoreader_).
 - 404 page now works correctly when served from any URL depth (e.g. `/en/brol` as well as `/brol`): the stylesheet is inlined directly in the HTML and all navigation links use absolute URLs derived from `general.site_url`, removing all relative-path dependencies (_0036-fix-404_).
-
-### Fixed
-
 - RSS autodiscovery `<link>` tag is now also present in the root `index.html` (the redirect page), pointing to the default language's feed. The root redirect also uses the configured default language instead of the hardcoded `en` (_0034-rss-discovery-on-root_).
-
-### Changed
-
-- Page titles are the only `h1` on generated content pages. On language home pages, the blog name appears once as a larger `h1`, and each post title is a linked `h2`. On post pages, the site banner uses regular text and Markdown body headings start at `h2` for `#` and stop at `h6` (_0041-html_tags_management_).
-- The title is a link to the current language and not to the default language.
 
 ## [1.1.1]
 
