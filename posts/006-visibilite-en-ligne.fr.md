@@ -1,7 +1,7 @@
 ---
 title: Rendre votre blog plus visible en ligne et plus facile à trouver
 date: 2026-05-01
-date_modified: 2026-12-24
+date_modified: 2026-12-28
 excerpt: Découvrez les métadonnées, le sitemap et les flux RSS de Pureblog, ainsi que les vérifications effectuées avant la publication.
 ---
 
@@ -51,6 +51,12 @@ Le titre et la description de la page sont définis dans l'entête de l'article 
 Chaque article de blog possède une description (`excerpt` dans l'entête de votre article). Cette description est générée automatiquement en utilisant les 200 premiers caractères de votre article si elle n'est pas définie. La description est utilisée dans la balise meta de vos pages d'article (`<meta name="description" content="..."/>`).
 
 La page d’accueil de chaque langue utilise la description correspondante sous `languages.meta_descriptions` dans `config/config.yml`. La page de redirection à la racine reprend la description de la première langue de `languages.codes`. Rédigez entre 110 et 160 caractères par description ; si la longueur est hors de cette plage, un avertissement s’affiche sans interrompre la génération.
+
+# Aperçus de partage sur les réseaux sociaux
+
+Pureblog ajoute des balises [Open Graph](https://ogp.me/) aux articles et aux pages d’accueil pour que les réseaux sociaux puissent afficher un titre, une description et une image lors du partage d’un lien. Chaque article utilise son propre titre et sa propre description ; les pages d’accueil utilisent le titre du site et la description de leur langue. Lorsque vous partagez l’URL racine, l’aperçu pointe vers la page d’accueil de la langue par défaut.
+
+Renseignez `general.site_url` avec l’URL de base HTTP(S) absolue de votre blog en ligne. Pour utiliser la même image d’aperçu sur tout le site, indiquez dans `seo.open_graph_image` l’URL HTTP(S) absolue d’une image PNG ou JPEG accessible publiquement, par exemple `https://www.example.com/assets/img/social-preview.png`. Si vous omettez ce paramètre, Pureblog n’ajoute pas de balise d’image.
 
 # Données structurées pour les moteurs de recherche et les outils d’IA
 

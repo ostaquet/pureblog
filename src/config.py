@@ -48,6 +48,7 @@ class BlogConfig:
     style_file: Path
     favicon_emoji: str
     organization: OrganizationConfig | None = None
+    open_graph_image: str | None = None
 
 
 def _require_section(data: dict[str, Any], section: str) -> dict[str, Any]:
@@ -158,12 +159,11 @@ def _require_http_url(value: Any, field: str) -> str:
     raise ConfigError(f"'{field}' must be an absolute HTTP(S) URL.")
 
 
-def _load_organization(seo: dict[str, Any], site_url: str) -> OrganizationConfig | None:
+def _load_organization(seo: dict[str, Any]) -> OrganizationConfig | None:
     if "organization" not in seo:
         return None
     organization: dict[str, Any] = _require_section(seo, "organization")
     field: str = "seo.organization"
-    _require_http_url(site_url, "general.site_url")
     name: str = _require_str(organization, field, "name").strip()
     if not name:
         raise ConfigError(f"Field '{field}.name' must be a non-empty string.")
@@ -204,13 +204,20 @@ def load_config(config_path: Path) -> BlogConfig:
     theme: dict[str, Any] = _require_section(data, "theme")
 
     site_title: str = _require_str(general, "general", "site_title")
-    site_url: str = _require_str(general, "general", "site_url")
+    site_url: str = _require_http_url(
+        _require_field(general, "general", "site_url"), "general.site_url"
+    ).rstrip("/")
+    if "?" in site_url or "#" in site_url:
+        raise ConfigError("'general.site_url' must not contain a query or fragment.")
     author: str = _require_str(general, "general", "author")
     posts_dir: Path = Path(_require_str(general, "general", "posts_dir"))
     build_dir: Path = Path(_require_str(general, "general", "build_dir"))
     assets_dir: Path = Path(_require_str(general, "general", "assets_dir"))
 
     robots_file: Path = Path(_require_str(seo, "seo", "robots_file"))
+    open_graph_image: str | None = None
+    if "open_graph_image" in seo:
+        open_graph_image = _require_http_url(seo["open_graph_image"], "seo.open_graph_image")
 
     codes_value: Any = _require_field(languages_section, "languages", "codes")
     if not isinstance(codes_value, list) or not codes_value:
@@ -278,5 +285,6 @@ def load_config(config_path: Path) -> BlogConfig:
         default_publish_hour=default_publish_hour,
         template_file=template_file,
         style_file=style_file,
-        organization=_load_organization(seo, site_url),
+        organization=_load_organization(seo),
+        open_graph_image=open_graph_image,
     )

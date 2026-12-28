@@ -1,7 +1,7 @@
 ---
 title: Maak je blog online zichtbaarder en beter vindbaar voor lezers
 date: 2026-05-01
-date_modified: 2026-12-24
+date_modified: 2026-12-28
 excerpt: Ontdek hoe Pureblog metadata, sitemaps en RSS-feeds inzet en welke schrijfcontroles je helpen om je berichten publicatieklaar te maken.
 ---
 
@@ -51,6 +51,12 @@ De paginatitel en -beschrijving worden gedefinieerd in de front matter van het b
 Elk blogbericht heeft een beschrijving (`excerpt` in de front matter van je bericht). Deze beschrijving wordt automatisch gegenereerd op basis van de eerste 200 tekens van je bericht als ze niet is gedefinieerd. De beschrijving wordt gebruikt in de meta-tag van je berichtpagina's (`<meta name="description" content="..."/>`).
 
 De startpagina van elke taal gebruikt de bijbehorende metabeschrijving onder `languages.meta_descriptions` in `config/config.yml`. De rootpagina die bezoekers doorstuurt, gebruikt ook de beschrijving van de eerste taal in `languages.codes`. Schrijf 110–160 tekens per beschrijving; bij een kortere of langere beschrijving geeft de build een waarschuwing en gaat de generatie verder.
+
+# Voorvertoningen op sociale media
+
+Pureblog voegt [Open Graph](https://ogp.me/)-tags toe aan berichten en startpagina’s, zodat sociale platforms een titel, beschrijving en afbeelding kunnen tonen wanneer je een link deelt. Berichten gebruiken hun eigen titel en beschrijving; startpagina’s gebruiken de sitetitel en de beschrijving voor hun taal. Deel je de hoofd-URL, dan verwijst de voorvertoning naar de startpagina in de standaardtaal.
+
+Stel `general.site_url` in op de absolute HTTP(S)-basis-URL van je gepubliceerde blog. Wil je op de hele site dezelfde voorbeeldafbeelding gebruiken, stel dan `seo.open_graph_image` in op de absolute HTTP(S)-URL van een openbare PNG- of JPEG-afbeelding, bijvoorbeeld `https://www.example.com/assets/img/social-preview.png`. Laat je deze instelling weg, dan voegt Pureblog geen afbeeldingstag toe.
 
 # Gestructureerde gegevens voor zoekmachines en AI-tools
 

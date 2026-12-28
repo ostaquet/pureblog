@@ -36,6 +36,13 @@ When starting the agent in its safe-setup, you can prompt:
 
 The agent will follow the workflow of the tasks and iterate to provide code with the expected quality and documentation.
 
+## Page templates
+
+Put `$open_graph` in the `<head>` of a custom page template to insert the
+generated social preview tags. The default template declares the Open Graph
+namespace with `prefix="og: https://ogp.me/ns#"` on `<html>`. Custom templates
+without the placeholder still build; the root redirect generates its own head.
+
 ## Tests and quality
 
 ### Web font loading

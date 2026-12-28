@@ -562,6 +562,50 @@ def test_build_root_redirect_escapes_meta_description(tmp_path: Path) -> None:
     assert 'content="A blog about &quot;pure&quot; content.' in root_html
 
 
+def test_build_open_graph_for_post_and_homepages(tmp_path: Path) -> None:
+    sample: str = SAMPLE_POST_FR.replace("title: Article de Test", "title: 'Café & \"thé\"'")
+    sample = sample.replace("Un court extrait de test.", "Du café & du thé.")
+    template: Path = Path(__file__).resolve().parents[1] / "theme" / "template.html"
+    cfg: BlogConfig = replace(
+        _make_config(tmp_path, {"001-café.fr.md": sample}, languages=["fr", "en"]),
+        template_file=template,
+        site_url=f"{SITE_URL}/blog",
+        open_graph_image="https://cdn.example/social.png?w=1200&h=630",
+    )
+    cfg.meta_descriptions["fr"] = 'Blog "pur" & <minimaliste> en français.'
+    builder.BlogBuilder(cfg).build_site()
+    post: str = (cfg.build_dir / "fr" / "café" / "index.html").read_text().split("</head>")[0]
+    assert '<meta property="og:title" content="Café &amp; &quot;thé&quot;">' in post
+    assert '<meta property="og:description" content="Du café &amp; du thé.">' in post
+    assert '<meta property="og:type" content="article">' in post
+    assert f'<meta property="og:url" content="{SITE_URL}/blog/fr/caf%C3%A9/">' in post
+    assert '<meta property="og:site_name" content="Olivier&#x27;s Blog">' in post
+    image_tag: str = (
+        '<meta property="og:image" content="https://cdn.example/social.png?w=1200&amp;h=630">'
+    )
+    assert image_tag in post
+    for path in ("index.html", "fr/index.html"):
+        homepage: str = (cfg.build_dir / path).read_text().split("</head>")[0]
+        assert '<meta property="og:title" content="Olivier&#x27;s Blog">' in homepage
+        assert ('<meta property="og:description" content="Blog &quot;pur&quot; &amp; '
+                '&lt;minimaliste&gt; en français.">') in homepage
+        assert '<meta property="og:type" content="website">' in homepage
+        assert f'<meta property="og:url" content="{SITE_URL}/blog/fr/">' in homepage
+        assert image_tag in homepage
+
+
+def test_build_open_graph_without_image_uses_fallback_description(tmp_path: Path) -> None:
+    sample: str = SAMPLE_POST.replace("excerpt: A short test excerpt.\n", "")
+    sample = sample.replace("This is a **test** post.", "**Tea** & coffee.")
+    blog: builder.BlogBuilder
+    output: Path
+    blog, output = _build(tmp_path, {"001-hello.en.md": sample}, template_text="$open_graph")
+    blog.build_site()
+    post: str = (output / "en" / "hello" / "index.html").read_text()
+    assert '<meta property="og:description" content="Tea &amp; coffee.">' in post
+    assert 'property="og:image"' not in post
+
+
 def test_build_root_redirect_rss_uses_default_language(tmp_path: Path) -> None:
     blog: builder.BlogBuilder
     build_dir: Path

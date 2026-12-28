@@ -73,6 +73,7 @@ def test_load_valid_config(tmp_path: Path) -> None:
     assert cfg.assets_dir == Path("assets")
     assert cfg.robots_file == Path("seo/robots.txt")
     assert cfg.organization is None
+    assert cfg.open_graph_image is None
     assert cfg.languages == ["en", "fr"]
     assert cfg.reading_time_labels == {"en": "min read", "fr": "min de lecture"}
     assert cfg.last_edition_labels == {"en": "last edition", "fr": "dernière mise à jour"}
@@ -100,6 +101,31 @@ def test_load_organization(tmp_path: Path) -> None:
     )
 
 
+def test_load_open_graph_image_and_site_base_path(tmp_path: Path) -> None:
+    image: str = "https://cdn.example/social.png?w=1200&h=630"
+    text: str = VALID_CONFIG.replace("seo:\n", f'seo:\n  open_graph_image: "{image}"\n')
+    text = text.replace("https://test.example", "http://test.example/blog/")
+    cfg: config.BlogConfig = config.load_config(_write(tmp_path, text))
+    assert cfg.site_url == "http://test.example/blog"
+    assert cfg.open_graph_image == image
+
+
+@pytest.mark.parametrize("image", ["/preview.png", "//example.com/preview.png",
+                                   "ftp://example.com/preview.png", "https://", ""])
+def test_reject_invalid_open_graph_image(tmp_path: Path, image: str) -> None:
+    text: str = VALID_CONFIG.replace("seo:\n", f'seo:\n  open_graph_image: "{image}"\n')
+    with pytest.raises(config.ConfigError, match=r"seo\.open_graph_image.*absolute HTTP"):
+        config.load_config(_write(tmp_path, text))
+
+
+@pytest.mark.parametrize("site_url", ["test.example", "ftp://test.example",
+                                      "https://test.example/?a=b", "https://test.example/#blog"])
+def test_reject_invalid_site_base_url(tmp_path: Path, site_url: str) -> None:
+    text: str = VALID_CONFIG.replace("https://test.example", site_url)
+    with pytest.raises(config.ConfigError, match=r"general\.site_url"):
+        config.load_config(_write(tmp_path, text))
+
+
 @pytest.mark.parametrize(("original", "replacement", "field"), [
     ('name: "Test Organization"', 'name: " "', r"seo\.organization\.name"),
     ("https://test.example/logo.svg", "/logo.svg", r"seo\.organization\.logo"),
@@ -110,7 +136,6 @@ def test_load_organization(tmp_path: Path) -> None:
         "same_as: []",
         r"seo\.organization\.same_as",
     ),
-    ('site_url: "https://test.example"', 'site_url: "test.example"', r"general\.site_url"),
 ])
 def test_reject_invalid_organization(
     tmp_path: Path, original: str, replacement: str, field: str

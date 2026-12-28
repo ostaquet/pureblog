@@ -1,7 +1,7 @@
 ---
 title: Boosting your online presence and making it easier for readers to find
 date: 2026-05-01
-date_modified: 2026-12-24
+date_modified: 2026-12-28
 excerpt: Learn how Pureblog uses metadata, sitemaps and RSS feeds, and how its build warnings help you prepare posts for search engines.
 ---
 
@@ -51,6 +51,12 @@ The page title and description are defined in the post front matter with the `ti
 Each blog post has a description (`excerpt` in the front matter of your post). This description is generated automatically using the first 200 characters of your post if it is not set. The description is used in the meta tag of your post pages (`<meta name="description" content="..."/>`).
 
 Each language's landing page uses the corresponding description under `languages.meta_descriptions` in `config/config.yml`. The root redirect also uses the description for the first language in `languages.codes`. Write 110–160 characters per description; the build warns about lengths outside this range without stopping.
+
+# Social sharing previews
+
+Pureblog adds [Open Graph](https://ogp.me/) tags to posts and homepages so social platforms can show a title, description and image when you share a link. Posts use their own title and description; homepages use the site title and the description for their language. When you share the root URL, the preview points to the default language homepage.
+
+Set `general.site_url` to the absolute HTTP(S) base URL of your deployed blog. To use the same preview image across the site, set `seo.open_graph_image` to the absolute HTTP(S) URL of a public PNG or JPEG, such as `https://www.example.com/assets/img/social-preview.png`. If you omit the setting, Pureblog leaves the image tag out.
 
 # Structured data for search engines and AI tools
 

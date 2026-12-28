@@ -8,6 +8,7 @@ import shutil
 from string import Template
 import sys
 from typing import Any, Callable, TypedDict
+from urllib.parse import quote
 
 from typing_extensions import NotRequired
 import yaml
@@ -176,6 +177,24 @@ class BlogBuilder:
             "sameAs": organization.same_as,
         })
 
+    def render_open_graph(
+        self, title: str, description: str, path: str, page_type: str = "website"
+    ) -> str:
+        """Render the metadata used when a page is shared on social platforms."""
+        properties: dict[str, str] = {
+            "og:title": title,
+            "og:description": description,
+            "og:type": page_type,
+            "og:url": f"{self.cfg.site_url}/{quote(path)}",
+            "og:site_name": self.cfg.site_title,
+        }
+        if self.cfg.open_graph_image is not None:
+            properties["og:image"] = self.cfg.open_graph_image
+        return "\n    ".join(
+            f'<meta property="{name}" content="{html.escape(value, quote=True)}">'
+            for name, value in properties.items()
+        )
+
     def render_post_dates(self, post: Post) -> str:
         """Show publication and, when supplied, the last edition date."""
         published: str = html.escape(post["date"])
@@ -216,12 +235,16 @@ class BlogBuilder:
             reading_time_str: str = self.format_reading_time(
                 post["reading_time"], lang
             )
+            description: str = post["excerpt"] or html.unescape(build_post_description(post))
             page: str = template.substitute(
                 title=post["title"],
                 site_title_tag="p",
                 lang=lang,
                 lang_switcher=switcher,
-                description=build_post_description(post),
+                description=html.escape(description, quote=True),
+                open_graph=self.render_open_graph(
+                    post["title"], description, f"{lang}/{slug}/", "article"
+                ),
                 content=(
                     f'<a href="../" class="back-link">{back_label}</a>'
                     f"<article>"
@@ -285,6 +308,7 @@ class BlogBuilder:
             lang=lang,
             lang_switcher=switcher,
             description=html.escape(meta_description, quote=True),
+            open_graph=self.render_open_graph(self.cfg.site_title, meta_description, f"{lang}/"),
             content=index_content + self.render_organization_schema(),
             root="..",
             **self.template_globals(),
@@ -458,14 +482,17 @@ class BlogBuilder:
         feed_url: str = f"{default_lang}/feed.xml"
         favicon_url: str = f"{self.cfg.site_url}/favicon.svg"
         title_escaped: str = html.escape(self.cfg.site_title, quote=True)
-        description: str = html.escape(
-            self.cfg.meta_descriptions[default_lang], quote=True
+        description: str = self.cfg.meta_descriptions[default_lang]
+        open_graph: str = self.render_open_graph(
+            self.cfg.site_title, description, f"{default_lang}/"
         )
         redirect_html: str = (
-            f'<!DOCTYPE html>\n<html lang="{default_lang}">\n<head>\n'
+            f'<!DOCTYPE html>\n<html lang="{default_lang}" prefix="og: https://ogp.me/ns#">'
+            '\n<head>\n'
             '<meta charset="utf-8">\n'
             f'<meta http-equiv="refresh" content="0;url={default_lang}/">\n'
-            f'<meta name="description" content="{description}">\n'
+            f'<meta name="description" content="{html.escape(description, quote=True)}">\n'
+            f'{open_graph}\n'
             f'<link rel="icon" type="image/svg+xml" href="{favicon_url}">\n'
             f'<link rel="alternate" type="application/rss+xml"'
             f' title="{title_escaped}" href="{feed_url}">\n'
