@@ -56,9 +56,9 @@ De startpagina van elke taal gebruikt de bijbehorende metabeschrijving onder `la
 
 Pureblog voegt [Open Graph](https://ogp.me/)-tags toe aan berichten en startpagina’s, zodat sociale platforms een titel, beschrijving en afbeelding kunnen tonen wanneer je een link deelt. Berichten gebruiken hun eigen titel en beschrijving; startpagina’s gebruiken de sitetitel en de beschrijving voor hun taal. Deel je de hoofd-URL, dan verwijst de voorvertoning naar de startpagina in de standaardtaal.
 
-Stel `general.site_url` in op de absolute HTTP(S)-basis-URL van je gepubliceerde blog. Wil je op de hele site dezelfde voorbeeldafbeelding gebruiken, stel dan `seo.open_graph_image` in op de absolute HTTP(S)-URL van een openbare PNG- of JPEG-afbeelding, bijvoorbeeld `https://www.example.com/assets/img/social-preview.png`. Laat je deze instelling weg, dan voegt Pureblog geen afbeeldingstag toe.
+Stel `general.site_url` in op de absolute HTTP(S)-basis-URL van je gepubliceerde blog. Wil je op de hele site dezelfde voorbeeldafbeelding gebruiken, stel dan `seo.open_graph_image` in op de absolute HTTP(S)-URL van een openbare PNG- of JPEG-afbeelding. Laat je deze instelling weg, dan kun je met `seo.open_graph_fallback_image` alsnog een absolute HTTP(S)-URL opgeven, uitsluitend voor `og:image`. Deze site gebruikt daarvoor een transparante PNG van 1 × 1 pixel.
 
-Pureblog voegt ook tags voor X-kaarten (Twitter) toe met dezelfde titel, beschrijving en afbeelding. Is `seo.open_graph_image` ingesteld, dan vraagt Pureblog om een kaart met een grote afbeelding. Anders vraagt het om een standaardoverzichtskaart.
+Pureblog voegt ook tags voor X-kaarten (Twitter) toe. Is `seo.open_graph_image` ingesteld, dan vraagt Pureblog om een kaart met een grote afbeelding. Anders vraagt het om een standaardoverzichtskaart zonder `twitter:image`-tag.
 
 # Gestructureerde gegevens voor zoekmachines en AI-tools
 

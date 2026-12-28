@@ -45,8 +45,11 @@ general:
 #                list (same_as) of official profile URLs.
 # open_graph_image : Optional absolute HTTP(S) URL of a public image for Open Graph
 #                    and X (Twitter) previews.
+# open_graph_fallback_image : Optional absolute HTTP(S) URL used only for Open
+#                             Graph when open_graph_image is omitted.
 seo:
   robots_file: "seo/robots.txt"
+  open_graph_fallback_image: "https://www.pureblog.dev/assets/img/transparent-pixel.png"
   organization:
     name: "Pureblog"
     logo: "https://www.pureblog.dev/favicon.svg"

@@ -49,6 +49,7 @@ class BlogConfig:
     favicon_emoji: str
     organization: OrganizationConfig | None = None
     open_graph_image: str | None = None
+    open_graph_fallback_image: str | None = None
 
 
 def _require_section(data: dict[str, Any], section: str) -> dict[str, Any]:
@@ -218,6 +219,11 @@ def load_config(config_path: Path) -> BlogConfig:
     open_graph_image: str | None = None
     if "open_graph_image" in seo:
         open_graph_image = _require_http_url(seo["open_graph_image"], "seo.open_graph_image")
+    open_graph_fallback_image: str | None = None
+    if "open_graph_fallback_image" in seo:
+        open_graph_fallback_image = _require_http_url(
+            seo["open_graph_fallback_image"], "seo.open_graph_fallback_image"
+        )
 
     codes_value: Any = _require_field(languages_section, "languages", "codes")
     if not isinstance(codes_value, list) or not codes_value:
@@ -287,4 +293,5 @@ def load_config(config_path: Path) -> BlogConfig:
         style_file=style_file,
         organization=_load_organization(seo),
         open_graph_image=open_graph_image,
+        open_graph_fallback_image=open_graph_fallback_image,
     )

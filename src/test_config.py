@@ -110,11 +110,12 @@ def test_load_open_graph_image_and_site_base_path(tmp_path: Path) -> None:
     assert cfg.open_graph_image == image
 
 
+@pytest.mark.parametrize("field", ["open_graph_image", "open_graph_fallback_image"])
 @pytest.mark.parametrize("image", ["/preview.png", "//example.com/preview.png",
                                    "ftp://example.com/preview.png", "https://", ""])
-def test_reject_invalid_open_graph_image(tmp_path: Path, image: str) -> None:
-    text: str = VALID_CONFIG.replace("seo:\n", f'seo:\n  open_graph_image: "{image}"\n')
-    with pytest.raises(config.ConfigError, match=r"seo\.open_graph_image.*absolute HTTP"):
+def test_reject_invalid_open_graph_image(tmp_path: Path, field: str, image: str) -> None:
+    text: str = VALID_CONFIG.replace("seo:\n", f'seo:\n  {field}: "{image}"\n')
+    with pytest.raises(config.ConfigError, match=rf"seo\.{field}.*absolute HTTP"):
         config.load_config(_write(tmp_path, text))
 
 

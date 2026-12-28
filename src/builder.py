@@ -188,8 +188,9 @@ class BlogBuilder:
             "og:url": f"{self.cfg.site_url}/{quote(path)}",
             "og:site_name": self.cfg.site_title,
         }
-        if self.cfg.open_graph_image is not None:
-            properties["og:image"] = self.cfg.open_graph_image
+        image: str | None = self.cfg.open_graph_image or self.cfg.open_graph_fallback_image
+        if image is not None:
+            properties["og:image"] = image
         return "\n    ".join(
             f'<meta property="{name}" content="{html.escape(value, quote=True)}">'
             for name, value in properties.items()

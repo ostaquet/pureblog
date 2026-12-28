@@ -571,6 +571,7 @@ def test_build_social_previews_for_post_and_homepages(tmp_path: Path) -> None:
         template_file=template,
         site_url=f"{SITE_URL}/blog",
         open_graph_image="https://cdn.example/social.png?w=1200&h=630",
+        open_graph_fallback_image="https://cdn.example/pixel.png",
     )
     cfg.meta_descriptions["fr"] = 'Blog "pur" & <minimaliste> en français.'
     builder.BlogBuilder(cfg).build_site()
@@ -606,18 +607,21 @@ def test_build_social_previews_for_post_and_homepages(tmp_path: Path) -> None:
         assert twitter_image_tag in homepage
 
 
-def test_build_social_previews_without_image_use_fallback_description(tmp_path: Path) -> None:
+@pytest.mark.parametrize("image", [None, "https://cdn.example/pixel.png"])
+def test_build_social_previews_without_shared_image(tmp_path: Path, image: str | None) -> None:
     sample: str = SAMPLE_POST.replace("excerpt: A short test excerpt.\n", "")
     sample = sample.replace("This is a **test** post.", "**Tea** & coffee.")
-    blog: builder.BlogBuilder
-    output: Path
-    blog, output = _build(
-        tmp_path, {"001-hello.en.md": sample}, template_text="$open_graph\n$twitter_card"
+    cfg: BlogConfig = replace(
+        _make_config(tmp_path, {"001-hello.en.md": sample}, "$open_graph\n$twitter_card"),
+        open_graph_fallback_image=image,
     )
-    blog.build_site()
-    post: str = (output / "en" / "hello" / "index.html").read_text()
+    builder.BlogBuilder(cfg).build_site()
+    post: str = (cfg.build_dir / "en" / "hello" / "index.html").read_text()
     assert '<meta property="og:description" content="Tea &amp; coffee.">' in post
-    assert 'property="og:image"' not in post
+    if image is None:
+        assert 'property="og:image"' not in post
+    else:
+        assert f'<meta property="og:image" content="{image}">' in post
     assert '<meta name="twitter:card" content="summary">' in post
     assert '<meta name="twitter:description" content="Tea &amp; coffee.">' in post
     assert 'name="twitter:image"' not in post

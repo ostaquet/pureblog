@@ -56,9 +56,9 @@ Each language's landing page uses the corresponding description under `languages
 
 Pureblog adds [Open Graph](https://ogp.me/) tags to posts and homepages so social platforms can show a title, description and image when you share a link. Posts use their own title and description; homepages use the site title and the description for their language. When you share the root URL, the preview points to the default language homepage.
 
-Set `general.site_url` to the absolute HTTP(S) base URL of your deployed blog. To use the same preview image across the site, set `seo.open_graph_image` to the absolute HTTP(S) URL of a public PNG or JPEG, such as `https://www.example.com/assets/img/social-preview.png`. If you omit the setting, Pureblog leaves the image tag out.
+Set `general.site_url` to the absolute HTTP(S) base URL of your deployed blog. To use the same preview image across the site, set `seo.open_graph_image` to the absolute HTTP(S) URL of a public PNG or JPEG. If you omit it, you can still set `seo.open_graph_fallback_image` to supply an absolute HTTP(S) image URL for `og:image` only. This site uses a transparent 1×1 PNG for that fallback.
 
-Pureblog also adds X (Twitter) Card tags using the same title, description, and image. It requests a large-image card when `seo.open_graph_image` is set and a standard summary card otherwise.
+Pureblog also adds X (Twitter) Card tags. It requests a large-image card when `seo.open_graph_image` is set and a standard summary card without a `twitter:image` tag otherwise.
 
 # Structured data for search engines and AI tools
 
