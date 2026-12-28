@@ -108,6 +108,8 @@ In order to deploy on your own Firebase hosting:
 
 Follow the instructions in Firebase console to setup a custom domain name and don't forget to update the `site_url` in the `config/config.yml`.
 
+Firebase Hosting returns a permanent redirect from `/` to `/en/` before serving any static HTML. If you change the first language in `languages.codes`, update the redirect destination in `firebase.json` to match. The generated root HTML redirect is still used by static hosts without this rule.
+
 ## FAQ
 
 ### Why unit tests lives next to the code in `src/`?

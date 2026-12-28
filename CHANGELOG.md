@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Firebase Hosting redirects `/` to `/en/` with an HTTP 301. The generated HTML redirect remains available for other hosts.
 - The Pureblog website sets `og:image` to a transparent 1×1 PNG via `seo.open_graph_fallback_image` and keeps X (Twitter) summary cards without an image (_0047-open_graph_, _0048-twitter_card_).
 
 ### Performance
